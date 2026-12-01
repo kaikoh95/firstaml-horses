@@ -2,13 +2,15 @@
 
 A React + TypeScript implementation of First AML's frontend activity: list, inspect, classify, edit, add and compare animal records.
 
-The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [DECISIONS.md](DECISIONS.md) and [AI_TRACE.md](AI_TRACE.md).
 
-| Review document | Contents |
-| --- | --- |
+| Review document                  | Contents                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------ |
 | [ASSUMPTIONS.md](ASSUMPTIONS.md) | API constraints, ambiguous requirements, scope and unresolved questions. |
-| [DECISIONS.md](DECISIONS.md) | Architecture, UX and test choices, with rationale and trade-offs. |
-| [AI_TRACE.md](AI_TRACE.md) | Kai's prompts/steering, AI actions, actual corrections and verification. |
+| [DECISIONS.md](DECISIONS.md)     | Architecture, UX and test choices, with rationale and trade-offs.        |
+| [AI_TRACE.md](AI_TRACE.md)       | Kai's prompts/steering, AI actions, actual corrections and verification. |
+
+Agent instructions live in [AGENTS.md](AGENTS.md); they keep future changes aligned with the brief and these records.
 
 **Review status:** this is an AI-assisted draft prepared for Kai to review. The brief asks the candidate to direct and critique AI, so it should not be submitted without that review. See [ASSUMPTIONS.md](ASSUMPTIONS.md) for decisions, limitations and actual corrections.
 
@@ -83,20 +85,54 @@ Writes remain explicit and pessimistic. The API returns the whole collection, so
 | `PUT /horse`      | Create; the supplied API returns a JSON string ID. |
 | `PUT /horse/{id}` | Update; returns the updated record.                |
 
-## Checks
+## Checks and component workshop
 
 ```sh
-npm test               # Domain boundaries and HTTP client behaviour.
-npm run build         # Strict TypeScript check and production bundle.
-npm run test:browser  # Browser acceptance and failure/race cases against a controlled API.
-npm run test:api      # Real supplied API in a disposable Docker container.
+npm test               # Granular domain and HTTP-client tests.
+npm run test:stories  # Storybook interaction/state tests in real Chromium.
+npm run test:e2e      # Type-check/build, then full-app user stories.
+npm run test:all      # All three layers above.
+npm run format:check
+npm run test:api      # Contract check against a disposable supplied Docker API.
+
+npm run storybook        # Component workshop at http://127.0.0.1:6006.
+npm run build-storybook  # Build the standalone component workshop.
 ```
 
-The browser command builds and tests the production bundle using a preview server on port 5195 and a disposable API stub. This avoids interference from a running development server's hot reload. It uses installed Google Chrome on macOS, an executable specified by `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, or Playwright Chromium. If needed, run `npx playwright install chromium`. Screenshots go to ignored `test-results/`.
+The browser suites use installed Google Chrome on macOS, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, or Playwright Chromium. If needed, run `npx playwright install chromium` (`--with-deps chromium` on a fresh Linux CI host). Storybook and E2E use controlled fixtures; neither requires Docker. E2E starts its own production preview and temporary API stub, independent of the development server. Failure screenshots and traces go to ignored `test-results/`. CI runs formatting, the three test layers and the Storybook build.
 
-The real API check starts **its own disposable container**, writes only to that copy and removes it. Pull the image first. On Intel, run `HORSE_API_IMAGE=firstaml/horse-test:latest npm run test:api`.
+The real API check starts **its own disposable container**, writes only to that copy and removes it. Pull the supplied image first. On Intel, run `HORSE_API_IMAGE=firstaml/horse-test:latest npm run test:api`.
 
-Tests focus on business boundaries and data loss: 399.99/400 kg, null versus zero, preserving unknown nested fields, ten-row pagination, stale detail responses, retained drafts, uncertain writes, and confirmed creation followed by a failed read. They do not assert incidental component structure.
+| Layer             | Why this belongs here                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit / functional | Cheap, precise boundaries: 399.99/400 kg, null versus zero, validation, unknown nested-field preservation, HTTP methods, timeouts and response decoding. |
+| Storybook         | Review loading/slow/empty/error/incomplete states independently; interact with form validation, saving controls, selection limits and dialog focus.      |
+| E2E               | Verify the assembled app against user stories: navigation, real event/focus behaviour, request ordering, save recovery and mobile layouts.               |
+| Live API contract | Confirm assumptions about the supplied Docker image rather than relying only on our stub.                                                                |
+
+The first six cases in [horses.spec.mjs](tests/e2e/horses.spec.mjs) match the PDF directly, on desktop and phone:
+
+| Task | User outcome                                                      |
+| ---- | ----------------------------------------------------------------- |
+| 1    | List at most ten names and navigate pages.                        |
+| 2    | Select a horse, see all details and dashes for absent values.     |
+| 3    | Classify below 400 kg as pony and at least 400 kg as horse.       |
+| 4    | Validate and save edits while preserving unrelated nested fields. |
+| 5    | Add a name-only record, find it in the list and select it.        |
+| 6    | Select exactly two animals across pages and compare side by side. |
+
+Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, failed saves, slow/reordered reads, malformed data, retained data after a failed refresh, confirmed-create/failed-read recovery, lost create responses, narrow/landscape screens, initial-list loading before writes and pending-save dismissal/duplicate submission. Boundary permutations stay in unit tests rather than multiply expensive E2E cases.
+
+## Review criteria
+
+| Brief criterion                    | Evidence                                                                                                                                                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gaps, scope and pushback           | ASSUMPTIONS distinguishes unknown weight from zero, unspecified units/uniqueness, client pagination from network pagination, and missing backend durability/idempotency. DECISIONS explains omitted scope. |
+| Architecture and trade-offs        | Feature/state boundaries above; DECISIONS records alternatives and accepted costs.                                                                                                                         |
+| AI direction and corrections       | AI_TRACE records Kai's prompts, review feedback, actual fixes and verification; it does not fabricate independent candidate review.                                                                        |
+| Reliability and deliberate testing | Three layers above plus a disposable live-API contract check.                                                                                                                                              |
+| UX, styling and extraction         | Native modal forms preserve list context; responsive CSS, visible focus and loading/error states. Shared behaviour is extracted; one-off page framing stays inline.                                        |
+| Code progression                   | Focused commits retain the draft, review fixes, dialog refinement, source brief, feature extraction and test layers.                                                                                       |
 
 ## Before submission
 

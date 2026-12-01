@@ -93,7 +93,7 @@ The following were identified during implementation/review; they are not attribu
 
 **Kai:** “once done, spin up code review and also an overall repo review. do we need an AGENTS.md too?”
 
-**Action:** Add concise agent instructions; run separate read-only code and overall-repository reviews after the test layers pass. The repository review checked the original brief, self-contained setup, document honesty, ignored artifacts, dependency compatibility and scoped history. The code review exercised state/data-loss risks with intercepted requests and made no real API writes.
+**Action:** Add concise agent instructions; run separate read-only AI code and overall-repository reviews after the test layers pass. The repository review checked the original brief, self-contained setup, document honesty, ignored artifacts, dependency compatibility and scoped history. The code review exercised state/data-loss risks with intercepted requests and made no real API writes.
 
 ### A15 — Commit during implementation
 
@@ -114,8 +114,23 @@ The following were identified during implementation/review; they are not attribu
 - Initial E2E teardown did not exit cleanly. Make fixture cleanup idempotent, bound child shutdown, and close the temporary HTTP listener before its connections. The rerun completed normally.
 - npm audit flagged transitive development-only `glob`/`minimatch`. Override `glob` to 14.0.7 and verify the component build/interactions; npm audit then reported zero vulnerabilities.
 - Independent code review reproduced a list/write race: Add during an unresolved initial GET could replace the list with just the created animal. Require a loaded, settled collection to open or save a form. Add an initial-load regression, a pending-save/dismissal journey and keyboard/background-focus checks.
+- A later Storybook rerun caught a validation-focus assertion running before the scheduled animation frame. Wait for the actual focus condition rather than add sleeps or retries; all 20 stories then passed.
 - Overall-repository review found no publication blocker beyond completing this verification/delivery record. It confirmed the bundled PDF matches the supplied content and scoped files/history contain no observed unrelated private artifacts.
 
 ## Verification and delivery
 
-Final review correction checks and publication are in progress. Replace this line with actual command results and repository URL before delivery.
+Verified locally on 2 December 2026:
+
+| Check                         | Result                                                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`                    | 13 domain/HTTP tests passed.                                                                                             |
+| `npm run test:stories`        | 20 component/state/interaction tests passed in Chromium, after the final focus-wait correction.                          |
+| `npm run test:e2e`            | Production type-check/build and 32 E2E checks passed: 16 journeys on desktop and phone, including the review regression. |
+| `npm run test:api`            | Supplied Docker API contract passed in an owned disposable container, which was removed.                                 |
+| `npm run build-storybook`     | Component workshop built successfully.                                                                                   |
+| `npm run format:check`        | Passed; rechecked after final documentation edits.                                                                       |
+| `npm audit`                   | Zero reported vulnerabilities, including development dependencies.                                                       |
+| Separate AI code review       | One reproduced list/write race fixed and re-reviewed; no remaining actionable finding in the focused re-review.          |
+| Separate AI repository review | No publication blocker; verification log and dependency-override rationale completed.                                    |
+
+Private assessment repository: [kaikoh95/firstaml-horses](https://github.com/kaikoh95/firstaml-horses). Export only this directory with its relevant commit history. The original PDF is included; CVs and unrelated Prep Station notes are excluded. Repository publication is not recruiter submission. Manual screen-reader testing and candidate review of the implementation remain separate responsibilities.

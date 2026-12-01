@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import HorseForm from './HorseForm.tsx';
 import { horses } from '../testing/fixtures.ts';
 
@@ -26,7 +26,7 @@ export const ValidateThenSubmit: Story = {
     await userEvent.click(submit);
     await expect(canvas.getByText('Enter a name.', { exact: true })).toBeVisible();
     await expect(args.onSave).not.toHaveBeenCalled();
-    await expect(canvas.getByRole('textbox', { name: /^Name/ })).toHaveFocus();
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: /^Name/ })).toHaveFocus());
     await userEvent.type(canvas.getByRole('textbox', { name: /^Name/ }), 'Star');
     await userEvent.type(canvas.getByRole('textbox', { name: /^Weight/ }), '-1');
     await userEvent.click(submit);
