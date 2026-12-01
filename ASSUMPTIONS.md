@@ -16,7 +16,8 @@
 
 ## State, failure handling and UX
 
-- Keep page, selected ID and comparison IDs in `App`; keep input drafts in the form. A small read-lifecycle hook is justified by list, detail and comparison reads. No global store or server-state framework is necessary for this scope.
+- Keep page, selected ID, form transitions and comparison IDs in the feature's `useHorseRegister` hook; keep input drafts in the form. `App` composes the components. A small read-lifecycle hook is justified by list, detail and comparison reads. No Context, global store or server-state framework is necessary for this scope.
+- **Extraction after review:** the initial single-page implementation kept too much feature orchestration and markup in `App`. Split it by responsibility into a horse feature, shared UI and shared read lifecycle. Extract duplicated dialog/status/classification behaviour; leave one-off headings/footer inline. This adds a few explicit props and files, but isolates business changes and lets UI states be exercised independently without introducing provider/factory infrastructure or generic form/table builders.
 - Cancel obsolete reads and guard their results by generation. A slow response for animal A must not replace animal B after the user switches.
 - Keep last usable data visible during refresh failures and label it accordingly. Show slow-request feedback after 2 seconds and timeout after 10 seconds. Read retries are explicit.
 - Do not automatically retry mutations. Without server idempotency keys, a lost response can mean a create succeeded. Retain the draft and warn the user to check the list. Once a create ID is received, retry only the follow-up read, never the create.

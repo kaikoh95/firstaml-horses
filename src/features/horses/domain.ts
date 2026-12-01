@@ -8,6 +8,7 @@ export type Horse = {
   raw: JsonObject;
   incomplete: boolean;
 };
+export type HorseDirectory = { horses: Horse[]; rejected: number };
 export type Draft = { name: string; favouriteFood: string; height: string; weight: string };
 export type FieldErrors = Partial<Record<keyof Draft, string>>;
 export const PAGE_SIZE = 10;
@@ -45,7 +46,7 @@ export function decodeHorse(value: unknown): Horse {
       (physical?.weight != null && weight === null),
   };
 }
-export function decodeDirectory(value: unknown): { horses: Horse[]; rejected: number } {
+export function decodeDirectory(value: unknown): HorseDirectory {
   if (!Array.isArray(value)) throw Error('The API returned an invalid animal list.');
   const horses: Horse[] = [],
     ids = new Set<string>();

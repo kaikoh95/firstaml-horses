@@ -7,7 +7,7 @@ import {
   type Draft,
   type FieldErrors,
   type Horse,
-} from './domain.ts';
+} from '../domain.ts';
 
 export default function HorseForm({
   horse,

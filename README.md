@@ -49,20 +49,26 @@ The API is unauthenticated. Keep it loopback-bound for this exercise. The fronte
 ## Design
 
 ```text
-App: selected ID, page, form mode, comparison selection
- ├─ paginated list
- ├─ details
- ├─ Add / Edit dialog → local form draft
- └─ comparison: two independent detail reads
-       ↓
-useResource: read lifecycle, timeout feedback, cancellation, stale-response guard
-       ↓
-api.ts: HTTP contract and unknown JSON validation
-       ↓
-domain.ts: view model, classification, validation and update payloads
+src/
+  app/App.tsx                   Page composition and component wiring
+  components/                   Shared Dialog, ReadStatus and BrandMark
+  hooks/useResource.ts          Read lifecycle, cancellation and stale-response guard
+  features/horses/
+    components/                 List, Details, Form, Comparison, Classification
+    useHorseRegister.ts         Feature state, transitions and confirmed writes
+    api.ts                      HTTP contract and response validation
+    domain.ts                   Types, classification, validation and payload mapping
+    presentation.ts             Shared detail rows and name formatting
+    *.test.ts                   Colocated unit and HTTP tests
+  main.tsx                      React entry point
+  styles.css                    Responsive styling and shared visual tokens
 ```
 
-No global state library is needed for one register. Reads share a small lifecycle hook; forms own their drafts. Writes remain explicit and pessimistic. The API returns the whole collection, so pagination bounds rendered rows rather than pretending to bound network payloads. The view model is flat, but original nested data is retained for update payloads.
+Components receive data and callbacks; the feature hook coordinates them. Input drafts stay in `HorseForm`, so keystrokes do not update the whole register. Selection, page, form mode and comparison choices live in `useHorseRegister`; fetched data lives in `useResource`. No Context or global state library is needed for one register. The API is injectable into the feature hook for focused tests without adding a provider/factory layer.
+
+Shared components are extracted for actual repeated behaviour: modal focus/scroll management, read status and classification. Page-specific headings and footer stay in `App`; introducing generic table/form builders or a design-system package would add indirection without a second use case. A future animal feature can sit alongside `features/horses` without mixing its business rules into shared components.
+
+Writes remain explicit and pessimistic. The API returns the whole collection, so pagination bounds rendered rows rather than pretending to bound network payloads. The view model is flat, but original nested data is retained for update payloads.
 
 | Endpoint          | Use                                                |
 | ----------------- | -------------------------------------------------- |

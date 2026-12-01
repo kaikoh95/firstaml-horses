@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+export type Resource<T> = {
+  data: T | null;
+  loading: boolean;
+  slow: boolean;
+  error: string;
+  reload: () => void;
+};
+
 export function useResource<T>(key: string | null, load: (signal: AbortSignal) => Promise<T>) {
   const loader = useRef(load);
   loader.current = load;

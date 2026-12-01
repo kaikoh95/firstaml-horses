@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createHorseApi } from '../src/api.ts';
-import { payloadFor, emptyDraft, classification } from '../src/domain.ts';
+import { createHorseApi } from '../src/features/horses/api.ts';
+import { payloadFor, emptyDraft, classification } from '../src/features/horses/domain.ts';
 
 // Start a disposable copy; never write acceptance-test data to a user's API.
 const image = process.env.HORSE_API_IMAGE || 'firstaml/horse-test:arm64',
