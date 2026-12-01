@@ -1,4 +1,4 @@
 interface:
   display_name: 'Record User Journeys'
   short_description: 'Record desktop and mobile journeys with Playwright CLI'
-  default_prompt: 'Use $record-user-journeys to record the app user journeys on desktop and mobile and summarise the outcomes.'
+  default_prompt: 'Use $record-user-journeys to record every app user journey on desktop and mobile as MP4s and summarise the outcomes.'

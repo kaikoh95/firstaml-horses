@@ -6,9 +6,18 @@ import { fileURLToPath } from 'node:url';
 const root = realpathSync(fileURLToPath(new URL('../../../../', import.meta.url)));
 const parent = path.join(root, 'recordings');
 const output = path.join(parent, 'user-journeys');
+const workParent = path.join(root, '.playwright-cli');
+const work = path.join(workParent, 'journey-work');
 const timestamp = new Date().toISOString();
 const suffix = timestamp.replace(/[:.]/g, '-');
 const playwright = path.join(root, 'node_modules/playwright/cli.js');
+
+for (const executable of [
+  process.env.FFMPEG_PATH || 'ffmpeg',
+  process.env.FFPROBE_PATH || 'ffprobe',
+]) {
+  execFileSync(executable, ['-version'], { stdio: 'ignore' });
+}
 
 const report = JSON.parse(
   execFileSync(process.execPath, [playwright, 'test', '--list', '--reporter=json'], {
@@ -30,7 +39,7 @@ function collect(suite) {
 for (const suite of report.suites || []) collect(suite);
 if (!journeys.size) throw new Error('No @journey cases found; no recordings were removed.');
 
-for (const directory of [parent, output]) {
+for (const directory of [parent, output, workParent, work]) {
   if (!existsSync(directory)) continue;
   const stat = lstatSync(directory);
   if (stat.isSymbolicLink() || !stat.isDirectory()) {
@@ -40,6 +49,7 @@ for (const directory of [parent, output]) {
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
+mkdirSync(work, { recursive: true });
 
 const devices = {
   desktop: { viewport: { width: 1440, height: 1000 } },
@@ -55,11 +65,11 @@ if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) {
 
 for (const [device, contextOptions] of Object.entries(devices)) {
   writeFileSync(
-    path.join(output, `${device}.config.json`),
+    path.join(work, `${device}.config.json`),
     JSON.stringify(
       {
         browser: { browserName: 'chromium', isolated: true, launchOptions, contextOptions },
-        outputDir: output,
+        outputDir: work,
         outputMode: 'stdout',
       },
       null,
@@ -77,7 +87,8 @@ const captures = [...journeys.values()].flatMap((journey, index) => {
   return Object.keys(devices).map((device) => ({
     ...journey,
     device,
-    video: `${String(index + 1).padStart(2, '0')}-${slug}-${device}-${suffix}.webm`,
+    video: `${String(index + 1).padStart(2, '0')}-${slug}-${device}-${suffix}.mp4`,
+    rawVideo: `${String(index + 1).padStart(2, '0')}-${slug}-${device}-${suffix}.webm`,
     status: 'NOT RUN',
   }));
 });
@@ -91,6 +102,7 @@ const manifest = {
   dirty,
   baseUrl: process.env.JOURNEY_BASE_URL || 'http://127.0.0.1:5194',
   devices,
+  workDir: '.playwright-cli/journey-work',
   captures,
 };
 writeFileSync(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
@@ -107,6 +119,7 @@ writeFileSync(
     `Prepared: ${timestamp}. Target: ${manifest.baseUrl}.`,
     `Source: ${revision}. Working tree: ${dirty ? 'modified' : 'clean'}.`,
     'Browser: Chromium. Desktop: 1440×1000. Mobile: 390×844 with touch/mobile emulation.',
+    'Deliverables: H.264 MP4 videos, yuv420p, with fast-start metadata for easy playback.',
     '',
     'Preparation only; no journeys have been recorded or verified yet.',
     '',

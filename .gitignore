@@ -10,5 +10,4 @@ coverage/
 *.log
 .DS_Store
 
-/recordings/user-journeys/
 /.playwright-cli/

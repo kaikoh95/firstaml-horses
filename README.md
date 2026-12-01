@@ -140,14 +140,14 @@ Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, faile
 
 Use [$record-user-journeys](.agents/skills/record-user-journeys/SKILL.md) for Playwright CLI walkthrough videos of current `@journey` E2E flows on desktop and mobile. It reuses the local Playwright development dependency and installs a local CLI only if unavailable. Unit/functional/component checks are excluded.
 
-The skill clears only `recordings/user-journeys/` at the start of each batch, creates timestamp-suffixed filenames and writes an observed-outcomes `summary.md` in that same folder. All generated recording material stays local and Git-ignored. Preparation can be run with:
+The skill clears `recordings/user-journeys/` once at the start of each batch, then records every current journey on desktop and mobile through Playwright CLI. It converts the captures to H.264 MP4s, validates playback and writes an observed-outcomes `summary.md`. The complete recordings folder is committed; a fresh run replaces the current files, while Git history retains prior versions. Temporary browser/config/replay files stay in ignored `.playwright-cli/journey-work/`. Preparation can be run with:
 
 ```sh
 node .agents/skills/record-user-journeys/scripts/prepare.mjs
 ```
 
-Preparation discovers journeys and creates a manifest; it does not itself record videos or declare them passed. The skill defines the CLI capture and reporting steps.
+MP4 conversion requires `ffmpeg` and `ffprobe` with the `libx264` encoder. Preparation discovers journeys and creates a manifest; it does not itself record videos or declare them passed. The skill defines the CLI capture and reporting steps.
 
 ## Repository scope
 
-This application is self-contained and requires no parent repository files. The supplied activity brief, assumptions and AI workflow record are included; generated outputs stay local.
+This application is self-contained and requires no parent repository files. The supplied activity brief, assumptions and AI workflow record are included; current MP4 walkthroughs are included under `recordings/user-journeys/`, while temporary browser files stay local.

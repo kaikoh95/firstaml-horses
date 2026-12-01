@@ -195,6 +195,12 @@ The following were identified during implementation/review; they are not attribu
 
 **Action:** Re-run all six task-labelled production browser journeys on desktop and phone: 12 checks passed with isolated fixtures. Verify the setup instructions and current successful GitHub checks. Change only `kaikoh95/firstaml-horses` to public and confirm its page returns HTTP 200 without authentication. No reviewer invitations or recruiter messages are sent.
 
+### A30 — Full MP4 walkthroughs and committed recording folder
+
+**Kai:** Record every user journey through Playwright CLI on desktop and mobile, save MP4s, replace stale captures at each fresh run, commit the complete `user-journeys` folder and run the skill to check it.
+
+**Action:** Require the full discovered journey/device manifest, add a WebM-to-H.264-MP4 helper with codec/duration/full-decode validation, and move browser/config/replay scratch files outside the recording folder. Remove the recording folder's Git ignore rule. Verify batch-start cleanup with a stale sentinel file, then execute current journey actions through CLI browser sessions with controlled API fixtures and visible cursor pacing. Limit fixture routes to the target API URL so Vite source imports are unaffected. Per-capture outcomes and retries are recorded in the committed manifest and summary.
+
 ## Verification and delivery
 
 Verified locally on 2 December 2026:
