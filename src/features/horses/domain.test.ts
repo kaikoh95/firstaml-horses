@@ -12,14 +12,14 @@ import {
   validateDraft,
 } from './domain.ts';
 
-test('classification respects the 400 kg boundary and leaves unknown values unknown', () => {
+void test('classification respects the 400 kg boundary and leaves unknown values unknown', () => {
   assert.equal(classification(399.99), 'Pony');
   assert.equal(classification(400), 'Horse');
   assert.equal(classification(400.01), 'Horse');
   assert.equal(classification(0), 'Pony');
   assert.equal(classification(null), null);
 });
-test('missing nested data is valid and zero is not mistaken for missing', () => {
+void test('missing nested data is valid and zero is not mistaken for missing', () => {
   const minimal = decodeHorse({ id: 'a', name: 'Artax', profile: null });
   assert.equal(minimal.weight, null);
   assert.equal(display(minimal.weight), '-');
@@ -32,7 +32,7 @@ test('missing nested data is valid and zero is not mistaken for missing', () => 
   assert.equal(display(zero.weight), '0');
   assert.equal(draftFor(zero).height, '0');
 });
-test('malformed or missing numeric values are never used for classification', () => {
+void test('malformed or missing numeric values are never used for classification', () => {
   for (const weight of ['400', -1, NaN, Infinity, {}, []]) {
     const horse = decodeHorse({ id: 'a', name: 'A', profile: { physical: { weight } } });
     assert.equal(horse.weight, null);
@@ -40,7 +40,7 @@ test('malformed or missing numeric values are never used for classification', ()
     assert.equal(classification(horse.weight), null);
   }
 });
-test('invalid non-null favourite food is reported while an omitted or blank optional food is normal', () => {
+void test('invalid non-null favourite food is reported while an omitted or blank optional food is normal', () => {
   for (const favouriteFood of [123, false, {}, []]) {
     const horse = decodeHorse({ id: 'a', name: 'Willow', profile: { favouriteFood } });
     assert.equal(horse.favouriteFood, null);
@@ -52,7 +52,7 @@ test('invalid non-null favourite food is reported while an omitted or blank opti
     assert.equal(horse.incomplete, false);
   }
 });
-test('bad list records and repeated IDs are reported while usable records remain', () => {
+void test('bad list records and repeated IDs are reported while usable records remain', () => {
   const parsed = decodeDirectory([
     { id: 'a', name: 'A' },
     null,
@@ -67,7 +67,7 @@ test('bad list records and repeated IDs are reported while usable records remain
   assert.equal(parsed.rejected, 3);
   assert.throws(() => decodeDirectory({ horses: [] }), /invalid animal list/);
 });
-test('validation requires a trimmed name, allows optional numeric zero and rejects invalid numbers', () => {
+void test('validation requires a trimmed name, allows optional numeric zero and rejects invalid numbers', () => {
   assert.ok(validateDraft(emptyDraft()).name);
   assert.deepEqual(
     validateDraft({ name: ' A ', favouriteFood: '', weight: '0', height: '.5' }),
@@ -80,11 +80,11 @@ test('validation requires a trimmed name, allows optional numeric zero and rejec
     {},
   );
 });
-test('a name-only create has no invented optional values or ID', () => {
+void test('a name-only create has no invented optional values or ID', () => {
   assert.deepEqual(payloadFor({ ...emptyDraft(), name: '  New animal  ' }), { name: 'New animal' });
   assert.throws(() => payloadFor(emptyDraft()), /Correct the form/);
 });
-test('edits preserve unknown top-level and nested fields, omit the ID and clear known fields explicitly', () => {
+void test('edits preserve unknown top-level and nested fields, omit the ID and clear known fields explicitly', () => {
   const raw = {
     id: 'a',
     name: 'Before',
@@ -117,7 +117,7 @@ test('edits preserve unknown top-level and nested fields, omit the ID and clear 
     ['profile.physical.measurementSource', 'vet'],
   ]);
 });
-test('view formatting preserves ordinary falsy values and uses a dash only for missing values', () => {
+void test('view formatting preserves ordinary falsy values and uses a dash only for missing values', () => {
   for (const value of [undefined, null, '', '   ']) assert.equal(display(value), '-');
   assert.equal(display(false), 'false');
   assert.equal(display(0), '0');

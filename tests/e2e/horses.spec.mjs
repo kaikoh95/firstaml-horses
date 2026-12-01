@@ -15,7 +15,7 @@ async function submit(page, label = 'Add animal') {
   await form(page).getByRole('button', { name: label, exact: true }).click();
 }
 
-test.beforeEach(async ({ page, environment, state }) => {
+test.beforeEach(async ({ page, environment }) => {
   await page.goto(environment.origin);
   await expect(page.getByRole('button', { name: 'Horse 1', exact: true })).toBeVisible();
 });

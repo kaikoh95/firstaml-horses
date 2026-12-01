@@ -172,10 +172,13 @@ export const test = base.extend({
     },
     { scope: 'worker' },
   ],
-  state: async ({ environment }, use) => {
-    environment.reset();
-    await use(environment.state);
-  },
+  state: [
+    async ({ environment }, use) => {
+      environment.reset();
+      await use(environment.state);
+    },
+    { auto: true },
+  ],
   page: async ({ page }, use) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));

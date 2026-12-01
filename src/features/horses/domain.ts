@@ -69,11 +69,17 @@ export function decodeDirectory(value: unknown): HorseDirectory {
 export const classification = (weight: number | null): 'Horse' | 'Pony' | null =>
   weight === null ? null : weight >= 400 ? 'Horse' : 'Pony';
 export function display(value: unknown): string {
-  return value === null || value === undefined || (typeof value === 'string' && !value.trim())
-    ? '-'
-    : typeof value === 'object'
-      ? JSON.stringify(value)
-      : String(value);
+  if (value === null || value === undefined) return '-';
+  if (typeof value === 'string') return value.trim() ? value : '-';
+  if (typeof value === 'object') return JSON.stringify(value);
+  if (
+    typeof value === 'number' ||
+    typeof value === 'boolean' ||
+    typeof value === 'bigint' ||
+    typeof value === 'symbol'
+  )
+    return String(value);
+  return '-';
 }
 export const draftFor = (horse: Horse): Draft => ({
   name: horse.name || '',

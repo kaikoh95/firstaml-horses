@@ -92,6 +92,8 @@ npm test               # Granular domain and HTTP-client tests.
 npm run test:stories  # Storybook interaction/state tests in real Chromium.
 npm run test:e2e      # Type-check/build, then full-app user stories.
 npm run test:all      # All three layers above.
+npm run lint          # Type-aware TypeScript, React Hooks and JS checks; no warnings.
+npm run lint:fix      # Apply available ESLint fixes, then check remaining findings.
 npm run format:check
 npm run test:api      # Contract check against a disposable supplied Docker API.
 
@@ -99,7 +101,7 @@ npm run storybook        # Component workshop at http://127.0.0.1:6006.
 npm run build-storybook  # Build the standalone component workshop.
 ```
 
-The browser suites use installed Google Chrome on macOS, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, or Playwright Chromium. If needed, run `npx playwright install chromium` (`--with-deps chromium` on a fresh Linux CI host). Storybook and E2E use controlled fixtures; neither requires Docker. E2E starts its own production preview and temporary API stub, independent of the development server. Failure screenshots and traces go to ignored `test-results/`. CI runs formatting, the three test layers and the Storybook build.
+The browser suites use installed Google Chrome on macOS, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, or Playwright Chromium. If needed, run `npx playwright install chromium` (`--with-deps chromium` on a fresh Linux CI host). Storybook and E2E use controlled fixtures; neither requires Docker. E2E starts its own production preview and temporary API stub, independent of the development server. Failure screenshots and traces go to ignored `test-results/`. CI runs linting and formatting before the three test layers and the Storybook build. ESLint handles correctness checks; Prettier handles formatting.
 
 The real API check starts **its own disposable container**, writes only to that copy and removes it. Pull the supplied image first. On Intel, run `HORSE_API_IMAGE=firstaml/horse-test:latest npm run test:api`.
 

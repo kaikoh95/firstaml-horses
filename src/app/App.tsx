@@ -84,7 +84,9 @@ export default function App() {
             saving={saving}
             error={saveError}
             uncertain={uncertain}
-            onSave={save}
+            onSave={(draft) => {
+              void save(draft);
+            }}
             onCancel={closeForm}
             onDirty={register.markDirty}
           />
