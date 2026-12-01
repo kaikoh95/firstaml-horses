@@ -18,7 +18,6 @@ export default function Dialog({
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
-    // Form dialogs start at the first field; comparisons start at Close.
     dialog.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
     return () => {
       dialog.close();

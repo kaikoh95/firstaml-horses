@@ -6,8 +6,6 @@ import { useResource } from '../../hooks/useResource.ts';
 const defaultApi = createHorseApi(import.meta.env.VITE_API_BASE_URL || '/api');
 type Mode = { kind: 'view' } | { kind: 'create' } | { kind: 'edit'; horse: Horse };
 
-// One feature owns selection, pagination, form transitions and confirmed writes.
-// Components receive data and callbacks; they do not coordinate each other.
 export function useHorseRegister(api: HorseApi = defaultApi) {
   const directory = useResource('directory', (signal) => api.list(signal));
   const [selectedId, setSelectedId] = useState<string | null>(null),
@@ -83,8 +81,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
     setMessage('');
     try {
       const payload = payloadFor(draft, existing);
-      // Once creation is confirmed, use its ID immediately. A failed subsequent
-      // read must never cause a second create request.
+      // A failed follow-up read must never repeat a confirmed create.
       const horse = creating
         ? decodeHorse({ ...payload, id: await api.create(payload) })
         : await api.update(existing!.id, payload);

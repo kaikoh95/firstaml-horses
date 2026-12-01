@@ -4,6 +4,12 @@ A React + TypeScript implementation of First AML's frontend activity: list, insp
 
 The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [ASSUMPTIONS.md](ASSUMPTIONS.md).
 
+| Review document | Contents |
+| --- | --- |
+| [ASSUMPTIONS.md](ASSUMPTIONS.md) | API constraints, ambiguous requirements, scope and unresolved questions. |
+| [DECISIONS.md](DECISIONS.md) | Architecture, UX and test choices, with rationale and trade-offs. |
+| [AI_TRACE.md](AI_TRACE.md) | Kai's prompts/steering, AI actions, actual corrections and verification. |
+
 **Review status:** this is an AI-assisted draft prepared for Kai to review. The brief asks the candidate to direct and critique AI, so it should not be submitted without that review. See [ASSUMPTIONS.md](ASSUMPTIONS.md) for decisions, limitations and actual corrections.
 
 ## Run

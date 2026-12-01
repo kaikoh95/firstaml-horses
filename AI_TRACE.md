@@ -1,0 +1,94 @@
+# AI prompting and review trace
+
+Record of supplied instructions, AI actions and review corrections for this assessment. Prompt excerpts retain the relevant wording; unrelated chat is omitted. This is an AI-assisted implementation for Kai to review, not a claim that Kai independently wrote or reviewed every line. [DECISIONS.md](DECISIONS.md) explains design judgement; [ASSUMPTIONS.md](ASSUMPTIONS.md) records constraints.
+
+## AI scaffold baseline
+
+### A01 — Build from the brief
+
+**Kai:** “go ahead build it to the brief spec and so on.” Supplied the original PDF and recruiter email: 3–5 hours, AI encouraged, Git repository submission and ASSUMPTIONS.md required.
+
+**Action:** Read the brief, build its six horse-register flows against the supplied Docker API, and document gaps/failure handling. Use unit, browser and disposable live-API checks. Commit the working draft, then review corrections. No submission sent. Total implementation time was not measured; do not claim the timebox was met.
+
+### A02 — Actual AI implementation corrections
+
+The following were identified during implementation/review; they are not attributed to Kai unless a later entry says so.
+
+| Issue                                                                   | Correction / evidence                                                                                                                            |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Comparison prompted for draft discard but only opened an overlay.       | Preserve the draft without a misleading prompt. Later modal forms make background comparison actions inert.                                      |
+| Repeated Add could reset dirty state.                                   | Initially disable repeated Add; later use modal background inertness.                                                                            |
+| TypeScript parameter properties needed a transform.                     | Use explicit fields so native Node TypeScript tests run.                                                                                         |
+| Empty generated CSS import and compressed source.                       | Remove the empty import and apply the pinned formatter.                                                                                          |
+| `favouriteFood: 123` silently became `-`.                               | Flag invalid non-null types as incomplete; regression covers number, boolean, object and array. Missing/null/blank remain valid optional values. |
+| Failed detail read after creation left an incomplete snapshot editable. | Disable Edit until hydration succeeds; add browser recovery coverage.                                                                            |
+
+## Kai's review and refinement — 2 December 2026
+
+### A03 — Stable dialogs and mobile layout
+
+**Kai:** “i dont like how the page layout shifts when we click add button and close it, maybe have add button open a popup? also make whole app mobile responsive.” Asked how local state, database and Docker were involved.
+
+**Action:** Replace inline Add/Edit with a shared native dialog, retain selected details, reserve scrollbar space and refine phone/landscape layouts. Check unchanged layout bounds, focus restoration, dirty dismissal and responsive forms/comparison. The existing 13 tests, build and browser suite passed after this change.
+
+### A04 — Verify storage rather than assume a database
+
+**Action in response to A03:** Inspect the running supplied container. Its assembly names `InMemoryHorsePersistence`; no database dependency or mounted volume was found. Explain React state → HTTP proxy → Docker API, with no direct browser/database connection.
+
+### A05 — Document temporary persistence
+
+**Kai:** “include in assumptions too that we dont have proper persistency for now because of this.”
+
+**Action:** Record that saved records are only in the running API's memory and can be lost on restart; unsaved form drafts are React state only. Do not add a separate database or browser-storage source of truth.
+
+### A06 — Refactor before publication
+
+**Kai:** “have we created the repo and pushed yet? if not push all we have so far. however before that, let's look at the components and folder architecture… split to reusable components and modularise for future easy extensions.”
+
+**Action:** Explain that the draft was pushed to Prep Station, with no assessment-only remote yet. Split page composition, feature state, horse components, domain/API and shared UI. Preserve the earlier history for export. The existing unit, build and browser checks passed after extraction.
+
+### A07 — Three test layers
+
+**Kai:** “for tests, have functional/unit tests for granular stuff, then have the component storybook tests, then finally also e2e tests testing the user stories.”
+
+**Action:** Retain granular unit/HTTP tests; add isolated Storybook interaction tests and named full-app E2E journeys. Verification is recorded below after execution.
+
+### A08 — Include source requirements
+
+**Kai:** “refer back to the orignal pdf brief i gave you too, include that pdf in the repo too.”
+
+**Action:** Re-read the original and copy it unchanged to `docs/FE_Technical_Activity_-_November_2026.pdf`; link it from README in its own commit.
+
+### A09 — Review criteria, commit progression and loading states
+
+**Kai:** Supplied the PDF's review criteria again and asked for “no large commits but chunkable sensible ones” and “error handling and loading placeholders too”.
+
+**Action:** Keep separate commits for UX, brief inclusion, component extraction, loading states and test layers. Add initial-load skeletons without replacing last usable data during refresh; retain slow/error/retry and incomplete-data handling. README maps the review criteria to evidence.
+
+### A10 — Concise code and a separate decision record
+
+**Kai:** “minimise code comments… only add them if really necessary” and “record… assumptions and decisions… separate it out from assumptions… steering input… from the start… till we finish.”
+
+**Action:** Remove explanatory narration from ordinary code. Keep short comments for non-obvious timing/data-loss safeguards. Separate API constraints from actual decisions and preserve the initial corrections honestly.
+
+### A11 — E2E mapping to the six tasks
+
+**Kai:** “our e2e tests should initially reflect the 6 major tasks… then also any other sensible user journeys that's not already covered”.
+
+**Action:** Make Tasks 1–6 the first named E2E cases; add separate failure, race, draft and responsive journeys.
+
+### A12 — Include ongoing steering explicitly
+
+**Kai:** “decisions should include the prompt updates or steering too… like the e2e tests one… just like this one too”.
+
+**Action:** Record each substantive prompt, the implementation decision and its outcome. This entry records that instruction itself.
+
+### A13 — Separate AI trace and README navigation
+
+**Kai:** “add a tracing for ai work prompting etc… split ai tracing out from decisions… via readme to tell about the decisions, assumptions and the ai tracing”.
+
+**Action:** Create this file for prompts/actions/corrections. Keep design rationale in DECISIONS and unknowns/constraints in ASSUMPTIONS; link all three from README.
+
+## Verification and delivery
+
+Current test-layer refinement is in progress. Append actual commands/results and repository URL before delivery. Do not mark unrun checks as passed.
