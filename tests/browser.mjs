@@ -145,10 +145,63 @@ try {
   assert.equal(await p.locator('.animal-table tbody tr').count(), 4);
   await p.getByRole('button', { name: 'Previous page', exact: true }).click();
   const details = p.getByRole('region', { name: 'Animal details', exact: true });
+  const formDialog = p.getByRole('dialog', { name: /^(Add|Edit) animal$/ });
   await p.getByRole('button', { name: 'Horse 1', exact: true }).click();
   await details.getByRole('heading', { name: 'Horse 1', exact: true }).waitFor();
   assert.match(await details.innerText(), /Pony/);
   assert.match(await details.innerText(), /399.99/);
+  const addButton = p.locator('.add-button');
+  const workspaceBounds = () =>
+    p.locator('.workspace').evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    });
+  const beforeAdd = await workspaceBounds();
+  const detailRequestsBeforeAdd = state.detailsStarted.length;
+  await addButton.click();
+  await formDialog.waitFor();
+  assert.deepEqual(await workspaceBounds(), beforeAdd, 'Opening Add keeps the register in place');
+  assert.match(await details.innerText(), /Horse 1/);
+  assert.equal(
+    await formDialog
+      .getByRole('textbox', { name: /^Name/ })
+      .evaluate((input) => input === document.activeElement),
+    true,
+    'The first field receives focus',
+  );
+  // A modal must keep keyboard focus away from the register behind it.
+  await p.keyboard.press('Tab');
+  assert.equal(
+    await formDialog.evaluate((dialog) => dialog.contains(document.activeElement)),
+    true,
+  );
+  await addButton.evaluate((button) => button.focus());
+  assert.equal(
+    await formDialog.evaluate((dialog) => dialog.contains(document.activeElement)),
+    true,
+    'Background controls cannot receive focus while the modal is open',
+  );
+  await p.keyboard.press('Escape');
+  await formDialog.waitFor({ state: 'hidden' });
+  assert.deepEqual(await workspaceBounds(), beforeAdd, 'Cancelling Add keeps the selected details');
+  assert.equal(await addButton.evaluate((button) => button === document.activeElement), true);
+  assert.equal(
+    state.detailsStarted.length,
+    detailRequestsBeforeAdd,
+    'Cancelling does not refetch the same animal',
+  );
+  await addButton.click();
+  await formDialog.getByRole('textbox', { name: /^Name/ }).fill('Keep this draft');
+  p.once('dialog', (dialog) => dialog.dismiss());
+  await p.keyboard.press('Escape');
+  assert.equal(
+    await formDialog.getByRole('textbox', { name: /^Name/ }).inputValue(),
+    'Keep this draft',
+  );
+  p.once('dialog', (dialog) => dialog.accept());
+  await formDialog.getByRole('button', { name: 'Close form', exact: true }).click();
+  await formDialog.waitFor({ state: 'hidden' });
+  assert.equal(state.creates, 0, 'Dismissing a form does not write to the API');
   await p.getByRole('checkbox', { name: 'Compare Horse 1', exact: true }).check();
   await p.getByRole('checkbox', { name: 'Compare Horse 2', exact: true }).check();
   assert.equal(
@@ -163,17 +216,17 @@ try {
   await compare.waitFor({ state: 'hidden' });
   await details.getByRole('button', { name: 'Edit animal', exact: true }).click();
   await p.getByRole('textbox', { name: /^Name/ }).fill('');
-  await details.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Save changes', exact: true }).click();
   await p.getByText('Enter a name.', { exact: true }).waitFor();
   assert.equal(state.updates.length, 0);
   await p.getByRole('textbox', { name: /^Name/ }).fill('Edited animal');
   await p.getByRole('textbox', { name: /^Weight/ }).fill('-1');
-  await details.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Save changes', exact: true }).click();
   await p
     .getByText('Enter a finite number of 0 or more, or leave blank.', { exact: true })
     .waitFor();
   await p.getByRole('textbox', { name: /^Weight/ }).fill('400');
-  await details.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Save changes', exact: true }).click();
   await details.getByRole('heading', { name: 'Edited animal', exact: true }).waitFor();
   assert.equal(state.updates.length, 1);
   assert.equal(state.updates[0].payload.id, undefined);
@@ -181,7 +234,7 @@ try {
   assert.equal(state.updates[0].payload.profile.physical.measurementSource, 'vet');
   await p.getByRole('button', { name: 'Add animal', exact: true }).click();
   await p.getByRole('textbox', { name: /^Name/ }).fill('New arrival');
-  await details.getByRole('button', { name: 'Add animal', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Add animal', exact: true }).click();
   await details.getByRole('heading', { name: 'New arrival', exact: true }).waitFor();
   await p.getByRole('button', { name: 'New arrival', exact: true }).waitFor();
   assert.equal(state.creates, 1);
@@ -190,19 +243,19 @@ try {
   state.failNextUpdate = true;
   await details.getByRole('button', { name: 'Edit animal', exact: true }).click();
   await p.getByRole('textbox', { name: /^Name/ }).fill('Draft remains');
-  await details.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Save changes', exact: true }).click();
   await p.getByText('Could not confirm the save.', { exact: true }).waitFor();
   assert.equal(await p.getByRole('textbox', { name: /^Name/ }).inputValue(), 'Draft remains');
   assert.equal(state.updates.length, 2);
   await p.waitForTimeout(300);
   assert.equal(state.updates.length, 2, 'Failed writes are not automatically retried');
   p.once('dialog', (dialog) => dialog.accept());
-  await details.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await details.getByRole('heading', { name: 'New arrival', exact: true }).waitFor();
   state.failNewestDetail = true;
   await p.getByRole('button', { name: 'Add animal', exact: true }).click();
   await p.getByRole('textbox', { name: /^Name/ }).fill('Created despite read failure');
-  await details.getByRole('button', { name: 'Add animal', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Add animal', exact: true }).click();
   await p.getByText('Animal added.', { exact: true }).waitFor();
   await details.getByRole('button', { name: 'Retry animal details', exact: true }).waitFor();
   assert.equal(
@@ -231,7 +284,7 @@ try {
     0,
     'Old detail responses cannot replace the new selection',
   );
-  state.delays['horse-4'] = 2300;
+  state.delays['horse-4'] = 3500;
   await p.getByRole('button', { name: 'Horse 4', exact: true }).click();
   await details
     .getByText('This is taking longer than usual. You can keep waiting.', { exact: true })
@@ -272,7 +325,7 @@ try {
   state.loseCreateResponse = true;
   await p.getByRole('button', { name: 'Add animal', exact: true }).click();
   await p.getByRole('textbox', { name: /^Name/ }).fill('Uncertain arrival');
-  await details.getByRole('button', { name: 'Add animal', exact: true }).click();
+  await formDialog.getByRole('button', { name: 'Add animal', exact: true }).click();
   await p
     .getByText(
       'The request may have reached the server. Refresh and check the list before saving again to avoid duplicates.',
@@ -283,21 +336,71 @@ try {
   await p.waitForTimeout(400);
   assert.equal(state.creates, 3);
   assert.equal(await p.getByRole('textbox', { name: /^Name/ }).inputValue(), 'Uncertain arrival');
+  p.once('dialog', (dialog) => dialog.accept());
+  await formDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await p.getByRole('button', { name: 'Refresh animal list', exact: true }).click();
   await p.getByRole('button', { name: 'Next page', exact: true }).click();
   await p.getByRole('button', { name: 'Uncertain arrival', exact: true }).waitFor();
   assert.equal(state.creates, 3, 'Checking the list does not resubmit the write');
   await mkdir(path.join(root, 'test-results'), { recursive: true });
   await p.screenshot({ path: path.join(root, 'test-results/desktop.png'), fullPage: true });
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+    { width: 667, height: 375 },
+  ]) {
+    await p.setViewportSize(viewport);
+    // Check the full document and each interactive overlay, including a short
+    // landscape viewport where scrolling is needed to reach form actions.
+    await p.evaluate(() => scrollTo(0, 0));
+    assert.ok(
+      await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `Register fits ${viewport.width}px`,
+    );
+    const before = await workspaceBounds();
+    await addButton.click();
+    await formDialog.waitFor();
+    assert.deepEqual(await workspaceBounds(), before, 'Dialog does not move the mobile register');
+    const bounds = await formDialog.boundingBox();
+    assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
+    assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height);
+    assert.ok(
+      await formDialog.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth),
+      'Form has no horizontal overflow',
+    );
+    if (viewport.width === 390) {
+      await p.screenshot({ path: path.join(root, 'test-results/mobile-add.png') });
+    }
+    await formDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await formDialog.waitFor({ state: 'hidden' });
+    // Cancel preserves scroll as well as selected content.
+    assert.deepEqual(await workspaceBounds(), before);
+    await p.getByRole('button', { name: 'Compare animals', exact: true }).click();
+    await compare.getByRole('columnheader', { name: 'Horse 2', exact: true }).waitFor();
+    assert.ok(
+      await compare.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth),
+      'Comparison fits its dialog',
+    );
+    if (viewport.width === 390) {
+      await p.screenshot({ path: path.join(root, 'test-results/mobile-compare.png') });
+    }
+    await p.keyboard.press('Escape');
+    await details.getByRole('button', { name: 'Edit animal', exact: true }).click();
+    await formDialog.waitFor();
+    assert.ok(
+      await formDialog.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth),
+      'Edit form fits its dialog',
+    );
+    await p.keyboard.press('Escape');
+    await formDialog.waitFor({ state: 'hidden' });
+  }
   await p.setViewportSize({ width: 390, height: 844 });
-  assert.ok(
-    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    'Layout fits a narrow screen',
-  );
   await p.screenshot({ path: path.join(root, 'test-results/mobile.png'), fullPage: true });
   assert.deepEqual(errors, []);
   console.log(
-    'PASS browser: pagination, details/unknowns, exact-two comparison, validation and nested-field preservation, CRUD, saved-create/failed-read recovery, uncertain-write/draft recovery, reordered and slow reads, failed list refresh, keyboard modal close and mobile layout.',
+    'PASS browser: pagination, details/unknowns, exact-two comparison, validation and nested-field preservation, CRUD, saved-create/failed-read recovery, uncertain-write/draft recovery, reordered and slow reads, failed list refresh, stable dialog layout, focus restoration, dirty-draft dismissal and responsive register/add/edit/compare at 320–1440px including landscape.',
   );
 } catch (error) {
   const p = browser?.contexts()[0]?.pages()[0];

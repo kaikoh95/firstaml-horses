@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import {
   classification,
   draftFor,
@@ -30,9 +30,6 @@ export default function HorseForm({
     [errors, setErrors] = useState<FieldErrors>({});
   const form = useRef<HTMLFormElement>(null),
     initial = useRef(JSON.stringify(draft));
-  useEffect(() => {
-    form.current?.querySelector<HTMLInputElement>('input')?.focus();
-  }, []);
   function change(field: keyof Draft, value: string) {
     const next = { ...draft, [field]: value };
     setDraft(next);
@@ -60,8 +57,11 @@ export default function HorseForm({
       <div className="panel-heading">
         <div>
           <span className="eyebrow">{horse ? 'UPDATE RECORD' : 'NEW RECORD'}</span>
-          <h2>{horse ? 'Edit animal' : 'Add animal'}</h2>
+          <h2 id="animal-form-title">{horse ? 'Edit animal' : 'Add animal'}</h2>
         </div>
+        <button type="button" disabled={saving} onClick={onCancel} aria-label="Close form">
+          Close <span aria-hidden="true">×</span>
+        </button>
       </div>
       <p className="form-intro">Only a name is required. Leave other fields blank when unknown.</p>
       {error && (

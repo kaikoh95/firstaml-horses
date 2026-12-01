@@ -32,13 +32,16 @@ npm run preview
 
 The API is unauthenticated. Keep it loopback-bound for this exercise. The frontend contains no secrets and requires no cloud services.
 
+**Persistence:** the supplied API stores records in memory (`InMemoryHorsePersistence`), without a database or mounted data volume. Saved records can be lost when the API process restarts. Reloading the browser reads the running API again; unsaved drafts are not persisted. Adding durable backend storage is outside this frontend activity's scope.
+
 ## Behaviour
 
 - The register shows **at most 10 names per page**. New records appear on their page and are selected immediately.
 - Details display all known fields plus additional returned properties. Missing values use `-`.
 - Classification is derived: **horse ≥ 400 kg**, **pony < 400 kg**; missing/unusable weight remains unclassified.
 - Only the name is required. Optional numbers can be blank or finite, non-negative numbers. Blank optional values clear those fields when editing.
-- Select exactly two records, including across pages, to compare them. The comparison is keyboard dismissible and keeps any open form draft.
+- Add and Edit open responsive modal dialogs, keeping the register and selected details in place. Escape, Cancel and Close protect unsaved changes and return focus to the trigger; a pending save cannot be dismissed.
+- Select exactly two records, including across pages, to compare them in a keyboard-dismissible dialog. Background actions are inert while a dialog is open.
 - Loading, slow requests, unavailable APIs and incomplete records have explicit states. Failed saves retain the draft. A confirmed create followed by a failed read can retry the read without creating another record.
 
 ## Design
@@ -46,7 +49,8 @@ The API is unauthenticated. Keep it loopback-bound for this exercise. The fronte
 ```text
 App: selected ID, page, form mode, comparison selection
  ├─ paginated list
- ├─ details / local form draft
+ ├─ details
+ ├─ Add / Edit dialog → local form draft
  └─ comparison: two independent detail reads
        ↓
 useResource: read lifecycle, timeout feedback, cancellation, stale-response guard

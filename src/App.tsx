@@ -12,6 +12,7 @@ import {
 } from './domain.ts';
 import { useResource } from './useResource.ts';
 import HorseForm from './HorseForm.tsx';
+import Dialog from './Dialog.tsx';
 
 const api = createHorseApi(import.meta.env.VITE_API_BASE_URL || '/api');
 type Mode = { kind: 'view' } | { kind: 'create' } | { kind: 'edit'; horse: Horse };
@@ -81,17 +82,8 @@ function Comparison({
   horseApi: HorseApi;
   onClose: () => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const left = useResource(ids[0], (signal) => horseApi.get(ids[0], signal)),
     right = useResource(ids[1], (signal) => horseApi.get(ids[1], signal));
-  useEffect(() => {
-    dialog.current?.showModal();
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, []);
   const rows = new Map<string, [unknown, unknown]>();
   for (const [index, horse] of [left.data, right.data].entries())
     if (horse)
@@ -101,15 +93,7 @@ function Comparison({
         rows.set(label, row);
       }
   return (
-    <dialog
-      ref={dialog}
-      className="comparison"
-      aria-labelledby="compare-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-    >
+    <Dialog labelledBy="compare-title" className="comparison" onDismiss={onClose}>
       <div className="panel-heading">
         <div>
           <span className="eyebrow">SIDE BY SIDE</span>
@@ -147,7 +131,7 @@ function Comparison({
           </tbody>
         </table>
       </div>
-    </dialog>
+    </Dialog>
   );
 }
 
@@ -197,8 +181,15 @@ export default function App() {
     setDirty(false);
     setSaveError('');
     setUncertain(false);
-    setMessage('');
-    focusDetails.current = true;
+    if (next.kind === 'view') setMessage('');
+    focusDetails.current = next.kind === 'view' && id !== selectedId;
+  }
+  function closeForm() {
+    if (!mayLeave()) return;
+    setMode({ kind: 'view' });
+    setDirty(false);
+    setSaveError('');
+    setUncertain(false);
   }
   function choose(id: string) {
     begin({ kind: 'view' }, id);
@@ -273,8 +264,9 @@ export default function App() {
           </div>
           <button
             className="primary add-button"
-            onClick={() => begin({ kind: 'create' }, null)}
-            disabled={saving || mode.kind === 'create'}
+            onClick={() => begin({ kind: 'create' })}
+            disabled={saving}
+            aria-haspopup="dialog"
           >
             <span aria-hidden="true">＋</span> Add animal
           </button>
@@ -336,12 +328,7 @@ export default function App() {
                     </thead>
                     <tbody>
                       {visible.map((horse) => (
-                        <tr
-                          key={horse.id}
-                          className={
-                            selectedId === horse.id && mode.kind !== 'create' ? 'active' : ''
-                          }
-                        >
+                        <tr key={horse.id} className={selectedId === horse.id ? 'active' : ''}>
                           <td>
                             <button
                               className="animal-name"
@@ -364,15 +351,17 @@ export default function App() {
                             </span>
                           </td>
                           <td className="compare-col">
-                            <input
-                              type="checkbox"
-                              aria-label={`Compare ${nameFor(horse)}`}
-                              checked={compared.includes(horse.id)}
-                              disabled={
-                                saving || (!compared.includes(horse.id) && compared.length === 2)
-                              }
-                              onChange={() => toggle(horse.id)}
-                            />
+                            <label className="compare-toggle">
+                              <input
+                                type="checkbox"
+                                aria-label={`Compare ${nameFor(horse)}`}
+                                checked={compared.includes(horse.id)}
+                                disabled={
+                                  saving || (!compared.includes(horse.id) && compared.length === 2)
+                                }
+                                onChange={() => toggle(horse.id)}
+                              />
+                            </label>
                           </td>
                         </tr>
                       ))}
@@ -425,18 +414,7 @@ export default function App() {
             </div>
           </section>
           <section className="panel details-panel" aria-label="Animal details">
-            {mode.kind !== 'view' ? (
-              <HorseForm
-                key={mode.kind === 'edit' ? mode.horse.id : 'new'}
-                horse={mode.kind === 'edit' ? mode.horse : undefined}
-                saving={saving}
-                error={saveError}
-                uncertain={uncertain}
-                onSave={save}
-                onCancel={() => begin({ kind: 'view' }, mode.kind === 'create' ? null : selectedId)}
-                onDirty={setDirty}
-              />
-            ) : selectedId ? (
+            {selectedId ? (
               <>
                 <ReadStatus resource={details} label="animal details" />
                 {details.data && (
@@ -459,6 +437,7 @@ export default function App() {
                       <button
                         disabled={details.loading || Boolean(details.error)}
                         onClick={() => begin({ kind: 'edit', horse: details.data! })}
+                        aria-haspopup="dialog"
                       >
                         Edit animal
                       </button>
@@ -505,6 +484,20 @@ export default function App() {
           </span>
         </footer>
       </main>
+      {mode.kind !== 'view' && (
+        <Dialog labelledBy="animal-form-title" className="form-dialog" onDismiss={closeForm}>
+          <HorseForm
+            key={mode.kind === 'edit' ? mode.horse.id : 'new'}
+            horse={mode.kind === 'edit' ? mode.horse : undefined}
+            saving={saving}
+            error={saveError}
+            uncertain={uncertain}
+            onSave={save}
+            onCancel={closeForm}
+            onDirty={setDirty}
+          />
+        </Dialog>
+      )}
       {compareOpen && compared.length === 2 && (
         <Comparison
           ids={compared as [string, string]}

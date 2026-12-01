@@ -24,6 +24,9 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scrollbar-gutter: stable;
+}
 body {
   margin: 0;
 }
@@ -198,6 +201,10 @@ main {
   gap: 20px;
   padding: 23px 24px 20px;
 }
+.panel-heading > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .panel-heading p {
   font-size: 12px;
   margin-top: 4px;
@@ -317,6 +324,15 @@ main {
   accent-color: var(--accent);
   width: 16px;
   height: 16px;
+  cursor: pointer;
+  margin: 0;
+}
+.compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
   cursor: pointer;
 }
 .compare-col input:disabled {
@@ -592,29 +608,42 @@ main {
   padding: 20px 24px;
   border-top: 1px solid var(--line);
   background: #fafbf8;
+  position: sticky;
+  bottom: 0;
 }
 .form-actions button {
   font-size: 12px;
 }
-.comparison {
-  width: min(880px, 94vw);
-  max-height: 90dvh;
+.dialog {
+  width: min(540px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
   padding: 0;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 20px 100px #0003;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
-.comparison::backdrop {
+.dialog::backdrop {
   background: #0c211b8c;
   backdrop-filter: blur(3px);
 }
-.comparison .panel-heading {
+.dialog .panel-heading {
   position: sticky;
   top: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+.form-dialog .panel-heading {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.comparison {
+  width: min(880px, calc(100% - 32px));
 }
 .comparison-status .loading {
   padding: 10px 24px;
@@ -653,6 +682,12 @@ main {
   font-size: 10px;
 }
 @media (max-width: 880px) {
+  button {
+    min-height: 44px;
+  }
+  .field input {
+    font-size: 16px;
+  }
   .workspace {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -702,6 +737,19 @@ main {
     min-width: 90px;
   }
 }
+@media (max-width: 560px) {
+  .page-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .page-heading .add-button {
+    align-self: flex-start;
+  }
+  .page-footer {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 430px) {
   .brand-sub {
     font-size: 10px;
@@ -721,7 +769,35 @@ main {
     padding-right: 14px;
   }
   .animal-table th:first-child {
-    width: 50%;
+    width: 46%;
+  }
+  .animal-table th:last-child {
+    width: 25%;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .animal-table td.compare-col {
+    padding: 4px;
+  }
+  .animal-table th {
+    font-size: 9px;
+  }
+  .page-heading .add-button {
+    align-self: stretch;
+  }
+  .form-actions {
+    padding: 16px 20px;
+  }
+  .form-actions > button {
+    flex: 1;
+  }
+  .comparison-table thead th {
+    font-size: 13px;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 10px 8px;
+    min-width: 80px;
   }
   .compare-bar {
     padding: 16px 19px;
