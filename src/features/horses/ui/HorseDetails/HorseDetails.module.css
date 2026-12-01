@@ -1,0 +1,117 @@
+.detailsPanel {
+  min-height: 430px;
+}
+.detailsEmpty {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+}
+.detailsEmpty .emptyMark {
+  background: #eff4e9;
+  padding: 17px;
+  border-radius: 50%;
+  color: #65805a;
+  margin-bottom: 23px;
+}
+.detailsEmpty .eyebrow {
+  font-size: 9px;
+  color: #526a59;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+.detailsEmpty h2 {
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -0.7px;
+}
+.detailsEmpty p {
+  line-height: 1.8;
+  max-width: 260px;
+}
+.detailHeading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+}
+.detailHeading h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 20px;
+}
+.detailHeading .eyebrow {
+  font-size: 9px;
+}
+.detailHeading button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 8px 24px;
+}
+.detailGrid > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.detailGrid > div:nth-child(odd):not(.wide) {
+  padding-right: 15px;
+}
+.detailGrid .wide {
+  grid-column: 1/-1;
+}
+.detailGrid dt {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.detailGrid dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.detailGrid dd.identifier {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 400;
+  color: var(--muted);
+}
+.detailFootnote {
+  font-size: 10px;
+  padding: 16px 24px 23px;
+  line-height: 1.7;
+}
+@media (max-width: 880px) {
+  .detailsPanel {
+    min-height: 280px;
+  }
+}
+@media (max-width: 880px) {
+  .detailsEmpty {
+    min-height: 280px;
+  }
+}
+@media (max-width: 430px) {
+  .detailGrid {
+    padding: 6px 20px;
+  }
+}
+@media (max-width: 430px) {
+  .detailHeading h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 430px) {
+  .detailHeading {
+    padding-bottom: 20px;
+  }
+}

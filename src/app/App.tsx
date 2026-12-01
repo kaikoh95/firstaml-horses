@@ -1,10 +1,13 @@
-import BrandMark from '../components/BrandMark.tsx';
-import Dialog from '../components/Dialog.tsx';
-import HorseList from '../features/horses/components/HorseList.tsx';
-import HorseDetails from '../features/horses/components/HorseDetails.tsx';
-import HorseForm from '../features/horses/components/HorseForm.tsx';
-import HorseComparison from '../features/horses/components/HorseComparison.tsx';
-import { useHorseRegister } from '../features/horses/useHorseRegister.ts';
+import clsx from 'clsx';
+import ui from '../styles/primitives.module.css';
+import styles from './App.module.css';
+import BrandMark from '../components/BrandMark/BrandMark.tsx';
+import Dialog from '../components/Dialog/Dialog.tsx';
+import HorseList from '../features/horses/ui/HorseList/HorseList.tsx';
+import HorseDetails from '../features/horses/ui/HorseDetails/HorseDetails.tsx';
+import HorseForm from '../features/horses/ui/HorseForm/HorseForm.tsx';
+import HorseComparison from '../features/horses/ui/HorseComparison/HorseComparison.tsx';
+import { useHorseRegister } from '../features/horses/hooks/useHorseRegister.ts';
 
 export default function App() {
   const register = useHorseRegister();
@@ -12,30 +15,30 @@ export default function App() {
     register;
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a className={styles.skipLink} href="#main">
         Skip to animal register
       </a>
-      <header className="site-header">
-        <div className="brand">
-          <span className="brand-mark">
+      <header className={styles.siteHeader}>
+        <div className={styles.brand}>
+          <span className={styles.brandMark}>
             <BrandMark />
           </span>
           <span>
-            Stable<span className="brand-divider">/</span>
-            <span className="brand-sub">Animal records</span>
+            Stable<span className={styles.brandDivider}>/</span>
+            <span className={styles.brandSub}>Animal records</span>
           </span>
         </div>
-        <span className="header-note">A little clarity for every animal.</span>
+        <span className={styles.headerNote}>A little clarity for every animal.</span>
       </header>
-      <main id="main">
-        <div className="page-heading">
+      <main id="main" className={styles.main}>
+        <div className={styles.pageHeading}>
           <div>
-            <span className="eyebrow">THE REGISTER</span>
+            <span className={clsx(ui.eyebrow, styles.eyebrow)}>THE REGISTER</span>
             <h1>Horse register</h1>
             <p>View, update and compare your animals.</p>
           </div>
           <button
-            className="primary add-button"
+            className={clsx(ui.primary, styles.addButton)}
             onClick={register.add}
             disabled={!register.canOpenForm}
             aria-haspopup="dialog"
@@ -44,11 +47,11 @@ export default function App() {
           </button>
         </div>
         {message && (
-          <p className="notice success" role="status">
+          <p className={clsx(ui.notice, ui.success)} role="status">
             {message}
           </p>
         )}
-        <div className="workspace">
+        <div className={styles.workspace} data-testid="register-workspace">
           <HorseList
             directory={register.directory}
             page={register.page}
@@ -69,7 +72,7 @@ export default function App() {
             canEdit={register.canOpenForm}
           />
         </div>
-        <footer className="page-footer">
+        <footer className={styles.pageFooter}>
           <span>One record. A clearer picture.</span>
           <span>
             Horse ≥ 400 kg <span aria-hidden="true">·</span> Pony &lt; 400 kg
@@ -77,7 +80,7 @@ export default function App() {
         </footer>
       </main>
       {mode.kind !== 'view' && (
-        <Dialog labelledBy="animal-form-title" className="form-dialog" onDismiss={closeForm}>
+        <Dialog labelledBy="animal-form-title" onDismiss={closeForm}>
           <HorseForm
             key={mode.kind === 'edit' ? mode.horse.id : 'new'}
             horse={mode.kind === 'edit' ? mode.horse : undefined}

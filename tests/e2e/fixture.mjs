@@ -186,4 +186,5 @@ export const test = base.extend({
     expect(errors, 'No unhandled browser errors').toEqual([]);
   },
 });
+
 export { expect };

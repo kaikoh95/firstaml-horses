@@ -11,8 +11,7 @@ export type Resource<T> = {
 export function useResource<T>(key: string | null, load: (signal: AbortSignal) => Promise<T>) {
   const loader = useRef(load);
   loader.current = load;
-  const generation = useRef(0),
-    controller = useRef<AbortController | null>(null);
+  const controller = useRef<AbortController | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<{
     key: string | null;
@@ -22,8 +21,7 @@ export function useResource<T>(key: string | null, load: (signal: AbortSignal) =
     slow: boolean;
   }>({ key, data: null, error: '', loading: key !== null, slow: false });
   useEffect(() => {
-    const token = ++generation.current,
-      abort = new AbortController();
+    const abort = new AbortController();
     controller.current = abort;
     if (key === null) {
       setState({ key, data: null, error: '', loading: false, slow: false });
@@ -37,16 +35,15 @@ export function useResource<T>(key: string | null, load: (signal: AbortSignal) =
       slow: false,
     }));
     const timer = setTimeout(() => {
-      if (generation.current === token) setState((previous) => ({ ...previous, slow: true }));
+      if (!abort.signal.aborted) setState((previous) => ({ ...previous, slow: true }));
     }, 2000);
     loader
       .current(abort.signal)
       .then((data) => {
-        if (generation.current === token && !abort.signal.aborted)
-          setState({ key, data, error: '', loading: false, slow: false });
+        if (!abort.signal.aborted) setState({ key, data, error: '', loading: false, slow: false });
       })
       .catch((error) => {
-        if (generation.current === token && !abort.signal.aborted)
+        if (!abort.signal.aborted)
           setState((previous) => ({
             ...previous,
             error: error instanceof Error ? error.message : 'Could not load this record.',
@@ -62,7 +59,6 @@ export function useResource<T>(key: string | null, load: (signal: AbortSignal) =
   }, [key, attempt]);
   const reload = useCallback(() => setAttempt((value) => value + 1), []);
   const replace = useCallback((data: T, nextKey?: string) => {
-    generation.current++;
     controller.current?.abort();
     setState((previous) => ({
       ...previous,

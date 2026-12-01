@@ -7,12 +7,12 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test src/features/horses/domain.test.ts src/features/horses/api.test.ts",
+    "test": "npm run test:unit",
     "test:browser": "npm run test:e2e",
     "test:api": "node tests/live-api.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:unit": "node --test src/features/horses/domain.test.ts src/features/horses/api.test.ts",
+    "test:unit": "node scripts/test-unit.mjs",
     "test:stories": "vitest run --project storybook",
     "test:e2e": "npm run build && playwright test",
     "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
@@ -22,14 +22,17 @@
     "lint:fix": "npm run lint -- --fix"
   },
   "dependencies": {
+    "clsx": "2.1.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
     "@storybook/addon-vitest": "10.6.10",
     "@storybook/react-vite": "10.6.10",
+    "@stylistic/eslint-plugin": "6.0.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

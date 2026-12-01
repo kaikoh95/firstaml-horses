@@ -4,6 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
+import stylistic from '@stylistic/eslint-plugin';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig([
@@ -19,7 +20,14 @@ export default defineConfig([
     files: ['**/*.{js,mjs,ts,tsx}'],
     extends: [js.configs.recommended],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    plugins: { '@stylistic': stylistic },
     rules: {
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'function' },
+        { blankLine: 'always', prev: 'function', next: '*' },
+        { blankLine: 'always', prev: 'export', next: 'export' },
+      ],
       'no-empty': ['error', { allowEmptyCatch: true }],
       'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }],
     },

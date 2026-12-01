@@ -1,0 +1,22 @@
+.dialog {
+  width: var(--dialog-width, min(540px, calc(100% - 32px)));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 20px 100px #0003;
+  overflow: auto;
+  overscroll-behavior: contain;
+  --panel-heading-position: sticky;
+  --panel-heading-top: 0;
+  --panel-heading-background: var(--surface);
+  --panel-heading-border: 1px solid var(--line);
+  --panel-heading-z-index: 1;
+}
+.dialog::backdrop {
+  background: #0c211b8c;
+  backdrop-filter: blur(3px);
+}

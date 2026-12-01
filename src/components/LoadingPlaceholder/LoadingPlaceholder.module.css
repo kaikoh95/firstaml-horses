@@ -1,0 +1,37 @@
+.loadingPlaceholder {
+  padding: 0 24px 20px;
+}
+.loadingPlaceholder > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 65px;
+  border-bottom: 1px solid var(--line);
+}
+.loadingPlaceholder span {
+  display: block;
+  height: 12px;
+  width: 55%;
+  border-radius: 4px;
+  background: var(--soft);
+}
+.loadingPlaceholder span + span {
+  width: 20%;
+}
+.loadingPlaceholder.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.loadingPlaceholder.details > div {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: 90px;
+}
+.loadingPlaceholder.details span + span {
+  width: 80%;
+  height: 18px;
+}

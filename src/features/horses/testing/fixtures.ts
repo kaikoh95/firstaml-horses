@@ -1,5 +1,5 @@
 import { fn } from 'storybook/test';
-import { decodeHorse } from '../domain.ts';
+import { decodeHorse } from '../api/horseMapper.ts';
 import type { Resource } from '../../../hooks/useResource.ts';
 
 export const horses = Array.from({ length: 14 }, (_, index) =>

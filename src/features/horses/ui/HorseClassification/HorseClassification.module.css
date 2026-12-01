@@ -1,0 +1,18 @@
+.badge {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.1px;
+  background: #eaf1e4;
+  color: #476443;
+}
+.badge.pony {
+  background: #f7eddc;
+  color: #795616;
+}
+.badge.unknown {
+  background: #f0f1ef;
+  color: #59675e;
+}
