@@ -2,6 +2,10 @@
 
 Record of supplied instructions, AI actions and review corrections for this assessment. Prompt excerpts retain the relevant wording; unrelated chat is omitted. This is an AI-assisted implementation for Kai to review, not a claim that Kai independently wrote or reviewed every line. [DECISIONS.md](DECISIONS.md) explains design judgement; [ASSUMPTIONS.md](ASSUMPTIONS.md) records constraints.
 
+**Active review started:** 2 December 2026. **Verified:** 2 December 2026.
+
+This session began from an existing AI scaffold. Submission commit dates reflect today's import/review session, not elapsed implementation time.
+
 ## AI scaffold baseline
 
 ### A01 — Build from the brief
@@ -116,6 +120,12 @@ The following were identified during implementation/review; they are not attribu
 - Independent code review reproduced a list/write race: Add during an unresolved initial GET could replace the list with just the created animal. Require a loaded, settled collection to open or save a form. Add an initial-load regression, a pending-save/dismissal journey and keyboard/background-focus checks.
 - A later Storybook rerun caught a validation-focus assertion running before the scheduled animation frame. Wait for the actual focus condition rather than add sleeps or retries; all 20 stories then passed.
 - Overall-repository review found no publication blocker beyond completing this verification/delivery record. It confirmed the bundled PDF matches the supplied content and scoped files/history contain no observed unrelated private artifacts.
+
+### A18 — Session timeline and wording
+
+**Kai:** “let's just say we started today and verified today… the initial start i didnt follow up until today. force push it” and remove the closing sentence in ASSUMPTIONS about submission, personal line-by-line review and production readiness.
+
+**Action:** Date active review and verification to 2 December 2026, retain the existing-scaffold context and remove that sentence. Re-date the standalone submission's imported commits to this session, preserving their sequence and changes. Use a lease-protected force push for First AML only; keep Prep Station's existing history.
 
 ## Verification and delivery
 
