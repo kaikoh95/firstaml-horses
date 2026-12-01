@@ -4,3 +4,6 @@ test-results/
 playwright-report/
 storybook-static/
 coverage/
+
+recordings/user-journeys/
+.playwright-cli/
