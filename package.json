@@ -11,19 +11,32 @@
     "test:browser": "npm run build && node tests/browser.mjs",
     "test:api": "node tests/live-api.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:unit": "node --test src/features/horses/domain.test.ts src/features/horses/api.test.ts",
+    "test:stories": "vitest run --project storybook",
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1 --no-open",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@storybook/addon-vitest": "10.6.10",
+    "@storybook/react-vite": "10.6.10",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitest/browser-playwright": "4.1.12",
     "playwright": "^1.51.1",
     "prettier": "3.5.3",
+    "storybook": "10.6.10",
     "typescript": "^5.9.3",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "glob": "14.0.7"
   }
 }
