@@ -2,6 +2,8 @@
 
 A React + TypeScript implementation of First AML's frontend activity: list, inspect, classify, edit, add and compare animal records.
 
+The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+
 **Review status:** this is an AI-assisted draft prepared for Kai to review. The brief asks the candidate to direct and critique AI, so it should not be submitted without that review. See [ASSUMPTIONS.md](ASSUMPTIONS.md) for decisions, limitations and actual corrections.
 
 ## Run
