@@ -1,6 +1,7 @@
 import type { Ref } from 'react';
 import type { Resource } from '../../../hooks/useResource.ts';
 import ReadStatus from '../../../components/ReadStatus.tsx';
+import LoadingPlaceholder from '../../../components/LoadingPlaceholder.tsx';
 import BrandMark from '../../../components/BrandMark.tsx';
 import { display, type Horse } from '../domain.ts';
 import { nameFor, rowsFor } from '../presentation.ts';
@@ -15,10 +16,15 @@ type Props = {
 
 export default function HorseDetails({ hasSelection, details, headingRef, onEdit }: Props) {
   return (
-    <section className="panel details-panel" aria-label="Animal details">
+    <section
+      className="panel details-panel"
+      aria-label="Animal details"
+      aria-busy={details.loading}
+    >
       {hasSelection ? (
         <>
           <ReadStatus resource={details} label="animal details" />
+          {details.loading && !details.data && <LoadingPlaceholder variant="details" />}
           {details.data && (
             <>
               <div className="panel-heading detail-heading">

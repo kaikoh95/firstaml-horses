@@ -1,5 +1,6 @@
 import type { Resource } from '../../../hooks/useResource.ts';
 import ReadStatus from '../../../components/ReadStatus.tsx';
+import LoadingPlaceholder from '../../../components/LoadingPlaceholder.tsx';
 import { PAGE_SIZE, type HorseDirectory } from '../domain.ts';
 import { nameFor } from '../presentation.ts';
 import HorseClassification from './HorseClassification.tsx';
@@ -34,7 +35,11 @@ export default function HorseList({
   const currentPage = Math.min(page, pageCount - 1);
   const visible = horses.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
   return (
-    <section className="panel list-panel" aria-labelledby="list-title">
+    <section
+      className="panel list-panel"
+      aria-labelledby="list-title"
+      aria-busy={directory.loading}
+    >
       <div className="panel-heading">
         <div>
           <h2 id="list-title">
@@ -53,6 +58,7 @@ export default function HorseList({
         </button>
       </div>
       <ReadStatus resource={directory} label="animal list" disabled={saving} />
+      {directory.loading && !directory.data && <LoadingPlaceholder variant="list" />}
       {Boolean(directory.data?.rejected) && (
         <p className="notice warning" role="status">
           {directory.data!.rejected} record{directory.data!.rejected === 1 ? '' : 's'} could not be
