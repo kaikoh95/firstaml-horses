@@ -5,6 +5,6 @@
 - Preserve documented API behaviour and make storage, failure and access-control limitations explicit.
 - Record assumptions, decisions and trade-offs in `docs/ASSUMPTIONS.md`; record acted-on prompts, changes and verification in `docs/AI_TRACE.md`. Keep discussion-only questions out of the trace.
 - Update and test your changes as you work. Prefer granular unit checks, then Storybook component interactions, then full-app journeys for integration risks. Keep coverage aligned with current requirements and use disposable fixtures for write tests.
-- Tag user-facing E2E journeys for the recording skill. Commit the current MP4 recordings, manifest and summary; keep temporary browser/replay files ignored. Fresh runs replace the current recordings.
-- Use focused commits. Keep credentials, generated output and unrelated material out of the repository.
+- When user journeys change, update their coverage and use the repository recording skill to refresh walkthroughs. Keep run-specific counts, filenames and outcomes in the generated manifest and summary.
+- Use focused commits. Keep credentials, temporary build/browser output and unrelated material out of the repository.
 - Report failures and limitations accurately. Publishing a repository does not authorise sending a submission or inviting collaborators.

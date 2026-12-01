@@ -1,0 +1,715 @@
+{
+  "timestamp": "2026-12-01T13:33:30.516Z",
+  "revision": "64f6f836340f2fde79ca13dc5a59b1c63528605d",
+  "dirty": true,
+  "baseUrl": "http://127.0.0.1:5194",
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "isMobile": true,
+      "hasTouch": true
+    }
+  },
+  "workDir": ".playwright-cli/journey-work",
+  "captures": [
+    {
+      "title": "Task 1: list at most 10 names and page through the remaining horses",
+      "file": "horses.spec.mjs",
+      "line": 69,
+      "device": "desktop",
+      "video": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Choose an animal.. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 7.3
+      }
+    },
+    {
+      "title": "Task 1: list at most 10 names and page through the remaining horses",
+      "file": "horses.spec.mjs",
+      "line": 69,
+      "device": "mobile",
+      "video": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "01-task-1-list-at-most-10-names-and-page-through-the-remaining-horses-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 7.3
+      }
+    },
+    {
+      "title": "Task 2: inspect every returned detail and show a dash for missing values",
+      "file": "horses.spec.mjs",
+      "line": 89,
+      "device": "desktop",
+      "video": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 1. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 6.033333
+      }
+    },
+    {
+      "title": "Task 2: inspect every returned detail and show a dash for missing values",
+      "file": "horses.spec.mjs",
+      "line": 89,
+      "device": "mobile",
+      "video": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 1. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "02-task-2-inspect-every-returned-detail-and-show-a-dash-for-missing-values-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 6.1
+      }
+    },
+    {
+      "title": "Task 3: classify below 400 kg as pony and exactly 400 kg as horse",
+      "file": "horses.spec.mjs",
+      "line": 103,
+      "device": "desktop",
+      "video": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 2. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 6.933333
+      }
+    },
+    {
+      "title": "Task 3: classify below 400 kg as pony and exactly 400 kg as horse",
+      "file": "horses.spec.mjs",
+      "line": 103,
+      "device": "mobile",
+      "video": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 2. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "03-task-3-classify-below-400-kg-as-pony-and-exactly-400-kg-as-horse-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 7.833333
+      }
+    },
+    {
+      "title": "Task 4: validate edits and preserve unrelated nested data on save",
+      "file": "horses.spec.mjs",
+      "line": 118,
+      "device": "desktop",
+      "video": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Updated horse. Creates: 0; updates: 1",
+      "metadata": {
+        "file": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 13.7
+      }
+    },
+    {
+      "title": "Task 4: validate edits and preserve unrelated nested data on save",
+      "file": "horses.spec.mjs",
+      "line": 118,
+      "device": "mobile",
+      "video": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Updated horse. Creates: 0; updates: 1",
+      "metadata": {
+        "file": "04-task-4-validate-edits-and-preserve-unrelated-nested-data-on-save-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 13.833333
+      }
+    },
+    {
+      "title": "Task 5: add a name-only horse and find it selected on its list page",
+      "file": "horses.spec.mjs",
+      "line": 150,
+      "device": "desktop",
+      "video": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / New arrival. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 7.966667
+      }
+    },
+    {
+      "title": "Task 5: add a name-only horse and find it selected on its list page",
+      "file": "horses.spec.mjs",
+      "line": 150,
+      "device": "mobile",
+      "video": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / New arrival. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "05-task-5-add-a-name-only-horse-and-find-it-selected-on-its-list-page-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 7.766667
+      }
+    },
+    {
+      "title": "Task 6: select exactly two horses across pages and compare side by side",
+      "file": "horses.spec.mjs",
+      "line": 168,
+      "device": "desktop",
+      "video": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Choose an animal.. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 9.566667
+      }
+    },
+    {
+      "title": "Task 6: select exactly two horses across pages and compare side by side",
+      "file": "horses.spec.mjs",
+      "line": 168,
+      "device": "mobile",
+      "video": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "06-task-6-select-exactly-two-horses-across-pages-and-compare-side-by-side-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 11.2
+      }
+    },
+    {
+      "title": "Cancel Add without moving the register or discarding the selected record",
+      "file": "horses.spec.mjs",
+      "line": 195,
+      "device": "desktop",
+      "video": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 1. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 9.066667
+      }
+    },
+    {
+      "title": "Cancel Add without moving the register or discarding the selected record",
+      "file": "horses.spec.mjs",
+      "line": 195,
+      "device": "mobile",
+      "video": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "07-cancel-add-without-moving-the-register-or-discarding-the-selected-record-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 9.533333
+      }
+    },
+    {
+      "title": "Keep a dirty draft when discard is rejected; close only when confirmed",
+      "file": "horses.spec.mjs",
+      "line": 225,
+      "device": "desktop",
+      "video": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Rejected discard retained the entered draft; explicitly accepting discard then closed the form.",
+      "metadata": {
+        "file": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 16.633333
+      }
+    },
+    {
+      "title": "Keep a dirty draft when discard is rejected; close only when confirmed",
+      "file": "horses.spec.mjs",
+      "line": 225,
+      "device": "mobile",
+      "video": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Rejected discard retained the entered draft; explicitly accepting discard then closed the form.",
+      "metadata": {
+        "file": "08-keep-a-dirty-draft-when-discard-is-rejected-close-only-when-confirmed-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 16.666667
+      }
+    },
+    {
+      "title": "Retain the draft after a failed save without automatically repeating the write",
+      "file": "horses.spec.mjs",
+      "line": 240,
+      "device": "desktop",
+      "video": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Draft remains. Creates: 0; updates: 2",
+      "metadata": {
+        "file": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 9.966667
+      }
+    },
+    {
+      "title": "Retain the draft after a failed save without automatically repeating the write",
+      "file": "horses.spec.mjs",
+      "line": 240,
+      "device": "mobile",
+      "video": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Draft remains. Creates: 0; updates: 2",
+      "metadata": {
+        "file": "09-retain-the-draft-after-a-failed-save-without-automatically-repeating-the-wri-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 9.8
+      }
+    },
+    {
+      "title": "Ignore an old detail response after selecting another horse",
+      "file": "horses.spec.mjs",
+      "line": 260,
+      "device": "desktop",
+      "video": "10-ignore-an-old-detail-response-after-selecting-another-horse-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "10-ignore-an-old-detail-response-after-selecting-another-horse-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 2. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "10-ignore-an-old-detail-response-after-selecting-another-horse-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 11.766667
+      },
+      "retryReason": "Increase the fixture delay so request overlap remains visible with cursor-paced interactions."
+    },
+    {
+      "title": "Ignore an old detail response after selecting another horse",
+      "file": "horses.spec.mjs",
+      "line": 260,
+      "device": "mobile",
+      "video": "10-ignore-an-old-detail-response-after-selecting-another-horse-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "10-ignore-an-old-detail-response-after-selecting-another-horse-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 2. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "10-ignore-an-old-detail-response-after-selecting-another-horse-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 12.366667
+      },
+      "retryReason": "Increase the fixture delay so request overlap remains visible with cursor-paced interactions."
+    },
+    {
+      "title": "Explain slow reads, tolerate incomplete records and retain the list after refresh failure",
+      "file": "horses.spec.mjs",
+      "line": 275,
+      "device": "desktop",
+      "video": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 2. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 12.266667
+      }
+    },
+    {
+      "title": "Explain slow reads, tolerate incomplete records and retain the list after refresh failure",
+      "file": "horses.spec.mjs",
+      "line": 275,
+      "device": "mobile",
+      "video": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "11-explain-slow-reads-tolerate-incomplete-records-and-retain-the-list-after-ref-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 14.1
+      }
+    },
+    {
+      "title": "Recover a confirmed create with a failed detail read without creating a duplicate",
+      "file": "horses.spec.mjs",
+      "line": 306,
+      "device": "desktop",
+      "video": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / Saved once. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 8.766667
+      }
+    },
+    {
+      "title": "Recover a confirmed create with a failed detail read without creating a duplicate",
+      "file": "horses.spec.mjs",
+      "line": 306,
+      "device": "mobile",
+      "video": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / Saved once. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "12-recover-a-confirmed-create-with-a-failed-detail-read-without-creating-a-dupl-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 9.5
+      }
+    },
+    {
+      "title": "Warn when a create response is lost and let the user check the list",
+      "file": "horses.spec.mjs",
+      "line": 332,
+      "device": "desktop",
+      "video": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Lost create response showed uncertainty and retained the draft; cancelling and refreshing found the one saved record, with 15 total and no duplicate.",
+      "metadata": {
+        "file": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 16.533333
+      }
+    },
+    {
+      "title": "Warn when a create response is lost and let the user check the list",
+      "file": "horses.spec.mjs",
+      "line": 332,
+      "device": "mobile",
+      "video": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 2,
+      "observation": "Lost create response showed uncertainty and retained the draft; cancelling and refreshing found the one saved record, with 15 total and no duplicate.",
+      "metadata": {
+        "file": "13-warn-when-a-create-response-is-lost-and-let-the-user-check-the-list-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 16.666667
+      }
+    },
+    {
+      "title": "Use register and form/comparison dialogs on narrow and landscape screens",
+      "file": "horses.spec.mjs",
+      "line": 356,
+      "device": "desktop",
+      "video": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 30.3
+      }
+    },
+    {
+      "title": "Use register and form/comparison dialogs on narrow and landscape screens",
+      "file": "horses.spec.mjs",
+      "line": 356,
+      "device": "mobile",
+      "video": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "14-use-register-and-form-comparison-dialogs-on-narrow-and-landscape-screens-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 31.366667
+      }
+    },
+    {
+      "title": "Wait for the initial collection before allowing a create that reconciles the list",
+      "file": "horses.spec.mjs",
+      "line": 400,
+      "device": "desktop",
+      "video": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / After loading. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 9.9
+      }
+    },
+    {
+      "title": "Wait for the initial collection before allowing a create that reconciles the list",
+      "file": "horses.spec.mjs",
+      "line": 400,
+      "device": "mobile",
+      "video": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "15-wait-for-the-initial-collection-before-allowing-a-create-that-reconciles-the-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 10.5
+      }
+    },
+    {
+      "title": "Keep the form open during a pending save and submit only once",
+      "file": "horses.spec.mjs",
+      "line": 442,
+      "device": "desktop",
+      "video": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / Pending arrival. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 9.533333
+      }
+    },
+    {
+      "title": "Keep the form open during a pending save and submit only once",
+      "file": "horses.spec.mjs",
+      "line": 442,
+      "device": "mobile",
+      "video": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / Pending arrival. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "16-keep-the-form-open-during-a-pending-save-and-submit-only-once-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 9.6
+      }
+    },
+    {
+      "title": "Show saved details for the current viewport when resizing during a save",
+      "file": "horses.spec.mjs",
+      "line": 484,
+      "device": "desktop",
+      "video": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15 / Resized arrival. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 8.066667
+      }
+    },
+    {
+      "title": "Show saved details for the current viewport when resizing during a save",
+      "file": "horses.spec.mjs",
+      "line": 484,
+      "device": "mobile",
+      "video": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 15. Creates: 1; updates: 0",
+      "metadata": {
+        "file": "17-show-saved-details-for-the-current-viewport-when-resizing-during-a-save-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 8.433333
+      }
+    },
+    {
+      "title": "Open animal details without losing list position and restore focus on close",
+      "file": "horses.spec.mjs",
+      "line": 528,
+      "device": "desktop",
+      "video": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-desktop-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-desktop-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14 / Horse 8. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-desktop-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 1440,
+        "height": 1000,
+        "duration": 6.133333
+      }
+    },
+    {
+      "title": "Open animal details without losing list position and restore focus on close",
+      "file": "horses.spec.mjs",
+      "line": 528,
+      "device": "mobile",
+      "video": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-mobile-2026-12-01T13-33-30-516Z.mp4",
+      "rawVideo": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-mobile-2026-12-01T13-33-30-516Z.webm",
+      "status": "PASS",
+      "attempts": 1,
+      "observation": "Journey checks passed. Final headings: Horse register / Your animals 14. Creates: 0; updates: 0",
+      "metadata": {
+        "file": "18-open-animal-details-without-losing-list-position-and-restore-focus-on-close-mobile-2026-12-01T13-33-30-516Z.mp4",
+        "codec": "h264",
+        "pixelFormat": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "duration": 8.666667
+      }
+    }
+  ],
+  "notes": [
+    "Initial recording fixture incorrectly matched Vite source imports under features/horses/api. Restricted interception to the application /api URL and restarted affected captures; no app changes.",
+    "Native confirmation flows were retried using explicit CLI dialog commands. Request-ordering captures use a 4.5-second fixture delay so overlap is visible at cursor-paced speed."
+  ]
+}

@@ -138,6 +138,8 @@ Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, faile
 
 ## Recording user journeys
 
+Open the [current walkthrough summary](recordings/user-journeys/summary.md) for per-journey desktop/mobile MP4 links and outcomes.
+
 Use [$record-user-journeys](.agents/skills/record-user-journeys/SKILL.md) for Playwright CLI walkthrough videos of current `@journey` E2E flows on desktop and mobile. It reuses the local Playwright development dependency and installs a local CLI only if unavailable. Unit/functional/component checks are excluded.
 
 The skill clears `recordings/user-journeys/` once at the start of each batch, then records every current journey on desktop and mobile through Playwright CLI. It converts the captures to H.264 MP4s, validates playback and writes an observed-outcomes `summary.md`. The complete recordings folder is committed; a fresh run replaces the current files, while Git history retains prior versions. Temporary browser/config/replay files stay in ignored `.playwright-cli/journey-work/`. Preparation can be run with:

@@ -201,6 +201,12 @@ The following were identified during implementation/review; they are not attribu
 
 **Action:** Require the full discovered journey/device manifest, add a WebM-to-H.264-MP4 helper with codec/duration/full-decode validation, and move browser/config/replay scratch files outside the recording folder. Remove the recording folder's Git ignore rule. Verify batch-start cleanup with a stale sentinel file, then execute current journey actions through CLI browser sessions with controlled API fixtures and visible cursor pacing. Limit fixture routes to the target API URL so Vite source imports are unaffected. Per-capture outcomes and retries are recorded in the committed manifest and summary.
 
+### A31 — General workflow guidance and completed recording pass
+
+**Kai:** Keep agent guidance generic, put procedural details in the skill, then finish and push everything.
+
+**Action:** Make AGENTS.md refer to refreshing journey coverage/walkthroughs when journeys change; keep run-specific counts, filenames and outcomes in generated records. Complete the current skill pass: 18 journeys on two device profiles, 36 passing MP4s. Handle native confirmation prompts using explicit CLI dialog commands and verify the resulting UI. Re-capture request-ordering flows with a longer fixture delay so overlap is visible at cursor-paced speed. The summary records the recording-fixture corrections and retries. Probe and fully decode every MP4, inspect representative desktop/mobile action and result frames, and verify the folder contains exactly the MP4s, manifest and summary.
+
 ## Verification and delivery
 
 Verified locally on 2 December 2026:
@@ -215,6 +221,7 @@ Verified locally on 2 December 2026:
 | `npm run build-storybook`     | Component workshop built successfully.                                                                                         |
 | `npm run format:check`        | Passed; rechecked after final documentation edits.                                                                             |
 | `npm audit`                   | Zero reported vulnerabilities, including development dependencies.                                                             |
+| Recording skill pass          | 36 passing H.264 MP4 walkthroughs across current desktop/mobile journeys; stale-folder cleanup verified.                       |
 | Separate AI code review       | Reproduced list/write and resize-during-save races corrected; regression checks passed.                                        |
 | Separate AI repository review | No publication blocker; verification log and dependency-override rationale completed.                                          |
 
