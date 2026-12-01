@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Stable | Horse register</title>
+  <desc>View, update and compare horse and pony records.</desc>
+  <rect width="1200" height="630" fill="#183c34"/>
+  <circle cx="1050" cy="100" r="260" fill="#205b47"/>
+  <circle cx="1130" cy="540" r="240" fill="#1a493c"/>
+  <g transform="translate(86 70) scale(2.8)" color="#cde0b9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="m10 31 2-11-6-3 4-9 5-2 1-5 6 6 4 6-4 5-5-1-2 14"/>
+    <circle cx="20" cy="11" r="1" fill="currentColor" stroke="none"/>
+    <path d="m7 17-3 10 6 4" stroke-linecap="round"/>
+  </g>
+  <g fill="#f5f7ed" font-family="Arial, sans-serif">
+    <text x="210" y="142" font-size="56" font-weight="700">Stable</text>
+    <text x="90" y="330" font-size="88" font-weight="700">Horse register</text>
+    <text x="94" y="400" font-size="32" fill="#cde0b9">A little clarity for every animal.</text>
+    <text x="94" y="528" font-size="25" fill="#bacfc2">VIEW  ·  UPDATE  ·  COMPARE</text>
+  </g>
+</svg>
