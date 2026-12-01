@@ -1,0 +1,85 @@
+# Horse register
+
+A React + TypeScript implementation of First AML's frontend activity: list, inspect, classify, edit, add and compare animal records.
+
+**Review status:** this is an AI-assisted draft prepared for Kai to review. The brief asks the candidate to direct and critique AI, so it should not be submitted without that review. See [ASSUMPTIONS.md](ASSUMPTIONS.md) for decisions, limitations and actual corrections.
+
+## Run
+
+Requires a current browser, Node **22.18+** (or Node 24+) and Docker for the supplied API. Verified locally with Node 25.8.2 and the Apple Silicon API image.
+
+```sh
+# Apple Silicon; use firstaml/horse-test:latest on an Intel machine.
+docker pull firstaml/horse-test:arm64
+docker run --rm --name firstaml-horse-api -p 127.0.0.1:3016:3016 firstaml/horse-test:arm64
+```
+
+In another terminal, from this directory:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open **http://127.0.0.1:5194**. If the API is already running on port 3016, reuse it instead of starting a second container.
+
+Vite proxies `/api` to the local API; no browser CORS workaround is needed. `HORSE_API_TARGET` can change the proxy target. `VITE_API_BASE_URL` is an optional alternative when connecting the frontend directly to an explicitly configured API; that server must permit the browser origin. See `.env.example`.
+
+```sh
+npm run build
+npm run preview
+```
+
+The API is unauthenticated. Keep it loopback-bound for this exercise. The frontend contains no secrets and requires no cloud services.
+
+## Behaviour
+
+- The register shows **at most 10 names per page**. New records appear on their page and are selected immediately.
+- Details display all known fields plus additional returned properties. Missing values use `-`.
+- Classification is derived: **horse ≥ 400 kg**, **pony < 400 kg**; missing/unusable weight remains unclassified.
+- Only the name is required. Optional numbers can be blank or finite, non-negative numbers. Blank optional values clear those fields when editing.
+- Select exactly two records, including across pages, to compare them. The comparison is keyboard dismissible and keeps any open form draft.
+- Loading, slow requests, unavailable APIs and incomplete records have explicit states. Failed saves retain the draft. A confirmed create followed by a failed read can retry the read without creating another record.
+
+## Design
+
+```text
+App: selected ID, page, form mode, comparison selection
+ ├─ paginated list
+ ├─ details / local form draft
+ └─ comparison: two independent detail reads
+       ↓
+useResource: read lifecycle, timeout feedback, cancellation, stale-response guard
+       ↓
+api.ts: HTTP contract and unknown JSON validation
+       ↓
+domain.ts: view model, classification, validation and update payloads
+```
+
+No global state library is needed for one register. Reads share a small lifecycle hook; forms own their drafts. Writes remain explicit and pessimistic. The API returns the whole collection, so pagination bounds rendered rows rather than pretending to bound network payloads. The view model is flat, but original nested data is retained for update payloads.
+
+| Endpoint          | Use                                                |
+| ----------------- | -------------------------------------------------- |
+| `GET /horse`      | Read the collection.                               |
+| `GET /horse/{id}` | Read current details and comparison records.       |
+| `PUT /horse`      | Create; the supplied API returns a JSON string ID. |
+| `PUT /horse/{id}` | Update; returns the updated record.                |
+
+## Checks
+
+```sh
+npm test               # Domain boundaries and HTTP client behaviour.
+npm run build         # Strict TypeScript check and production bundle.
+npm run test:browser  # Browser acceptance and failure/race cases against a controlled API.
+npm run test:api      # Real supplied API in a disposable Docker container.
+```
+
+The browser command builds and tests the production bundle using a preview server on port 5195 and a disposable API stub. This avoids interference from a running development server's hot reload. It uses installed Google Chrome on macOS, an executable specified by `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, or Playwright Chromium. If needed, run `npx playwright install chromium`. Screenshots go to ignored `test-results/`.
+
+The real API check starts **its own disposable container**, writes only to that copy and removes it. Pull the image first. On Intel, run `HORSE_API_IMAGE=firstaml/horse-test:latest npm run test:api`.
+
+Tests focus on business boundaries and data loss: 399.99/400 kg, null versus zero, preserving unknown nested fields, ten-row pagination, stale detail responses, retained drafts, uncertain writes, and confirmed creation followed by a failed read. They do not assert incidental component structure.
+
+## Before submission
+
+Review the design and assumptions, run the checks independently, and record any subsequent corrections honestly. This directory is self-contained; share **only this application** in a clean Git repository. It does not need any parent repository files. No submission has been sent.

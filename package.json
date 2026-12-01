@@ -8,8 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test src/domain.test.ts src/api.test.ts",
-    "test:browser": "node tests/browser.mjs",
-    "test:api": "node tests/live-api.mjs"
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:api": "node tests/live-api.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -20,6 +22,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "playwright": "^1.51.1",
+    "prettier": "3.5.3",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"
   }
