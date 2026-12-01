@@ -12,9 +12,16 @@ type Props = {
   details: Resource<Horse>;
   headingRef?: Ref<HTMLHeadingElement>;
   onEdit: (horse: Horse) => void;
+  canEdit?: boolean;
 };
 
-export default function HorseDetails({ hasSelection, details, headingRef, onEdit }: Props) {
+export default function HorseDetails({
+  hasSelection,
+  details,
+  headingRef,
+  onEdit,
+  canEdit = true,
+}: Props) {
   return (
     <section
       className="panel details-panel"
@@ -36,7 +43,7 @@ export default function HorseDetails({ hasSelection, details, headingRef, onEdit
                   <HorseClassification weight={details.data.weight} />
                 </div>
                 <button
-                  disabled={details.loading || Boolean(details.error)}
+                  disabled={!canEdit || details.loading || Boolean(details.error)}
                   onClick={() => onEdit(details.data!)}
                   aria-haspopup="dialog"
                 >

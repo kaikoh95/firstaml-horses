@@ -89,6 +89,33 @@ The following were identified during implementation/review; they are not attribu
 
 **Action:** Create this file for prompts/actions/corrections. Keep design rationale in DECISIONS and unknowns/constraints in ASSUMPTIONS; link all three from README.
 
+### A14 — Independent reviews and agent guidance
+
+**Kai:** “once done, spin up code review and also an overall repo review. do we need an AGENTS.md too?”
+
+**Action:** Add concise agent instructions; run separate read-only code and overall-repository reviews after the test layers pass. The repository review checked the original brief, self-contained setup, document honesty, ignored artifacts, dependency compatibility and scoped history. The code review exercised state/data-loss risks with intercepted requests and made no real API writes.
+
+### A15 — Commit during implementation
+
+**Kai:** “we also want to commit as we go yea?”
+
+**Action:** Continue focused commits for each completed refinement/test layer rather than squash everything into one final commit. Lockfile changes accompany the Storybook tooling commit.
+
+### A16 — Publish when complete
+
+**Kai:** “once done push up repo and let me know”.
+
+**Action:** Publish the reviewed assessment to a private repository, preserving relevant history; push the source changes to Prep Station too. Do not send a recruiter submission.
+
+### A17 — Verification and independent review corrections
+
+- Type-checking caught incorrect Testing Library role options in initial stories; remove Playwright-only `exact` options and type empty resource fixtures explicitly.
+- Real-browser Storybook execution exposed test-server dependency re-optimisation during execution. Pre-optimise the JSX development runtime and deduplicate React; remove redundant annotation setup for this Storybook version. Check native Escape in E2E, while Storybook checks Cancel/focus restoration.
+- Initial E2E teardown did not exit cleanly. Make fixture cleanup idempotent, bound child shutdown, and close the temporary HTTP listener before its connections. The rerun completed normally.
+- npm audit flagged transitive development-only `glob`/`minimatch`. Override `glob` to 14.0.7 and verify the component build/interactions; npm audit then reported zero vulnerabilities.
+- Independent code review reproduced a list/write race: Add during an unresolved initial GET could replace the list with just the created animal. Require a loaded, settled collection to open or save a form. Add an initial-load regression, a pending-save/dismissal journey and keyboard/background-focus checks.
+- Overall-repository review found no publication blocker beyond completing this verification/delivery record. It confirmed the bundled PDF matches the supplied content and scoped files/history contain no observed unrelated private artifacts.
+
 ## Verification and delivery
 
-Current test-layer refinement is in progress. Append actual commands/results and repository URL before delivery. Do not mark unrun checks as passed.
+Final review correction checks and publication are in progress. Replace this line with actual command results and repository URL before delivery.

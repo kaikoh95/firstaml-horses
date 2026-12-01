@@ -135,6 +135,11 @@ test('Cancel Add without moving the register or discarding the selected record',
   await openAdd(page);
   expect(await bounds()).toEqual(before);
   await expect(form(page).getByRole('textbox', { name: /^Name/ })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const nextField = form(page).getByRole('textbox', { name: /^Favourite food/ });
+  await expect(nextField).toBeFocused();
+  await addButton(page).evaluate((button) => button.focus());
+  await expect(nextField).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(form(page)).toBeHidden();
   expect(await bounds()).toEqual(before);
@@ -291,5 +296,79 @@ test('Use register and form/comparison dialogs on narrow and landscape screens',
       true,
     );
     await page.keyboard.press('Escape');
+  }
+});
+
+test('Wait for the initial collection before allowing a create that reconciles the list', async ({
+  page,
+  state,
+}) => {
+  let release;
+  const ready = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/horse', async (route) => {
+    if (route.request().method() === 'GET') await ready;
+    await route.continue();
+  });
+  try {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(addButton(page)).toBeDisabled();
+    await expect(page.getByRole('region', { name: /Your animals/ })).toHaveAttribute(
+      'aria-busy',
+      'true',
+    );
+    release();
+    await expect(addButton(page)).toBeEnabled();
+    await expect(page.locator('.count')).toHaveText('14');
+    await openAdd(page, 'After loading');
+    await submit(page);
+    await expect(
+      details(page).getByRole('heading', { name: 'After loading', exact: true }),
+    ).toBeVisible();
+    await expect(page.locator('.count')).toHaveText('15');
+    await page.getByRole('button', { name: 'Previous page', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Horse 1', exact: true })).toBeVisible();
+    expect(state.horses).toHaveLength(15);
+  } finally {
+    release();
+  }
+});
+
+test('Keep the form open during a pending save and submit only once', async ({ page, state }) => {
+  let release;
+  let writes = 0;
+  const ready = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/horse', async (route) => {
+    if (route.request().method() === 'PUT') {
+      writes++;
+      await ready;
+    }
+    await route.continue();
+  });
+  try {
+    await openAdd(page, 'Pending arrival');
+    await submit(page);
+    await expect.poll(() => writes).toBe(1);
+    await expect(form(page).getByRole('button', { name: 'Saving…', exact: true })).toBeDisabled();
+    await expect(form(page).getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
+    await expect(
+      form(page).getByRole('button', { name: 'Close form', exact: true }),
+    ).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(form(page)).toBeVisible();
+    await page.keyboard.press('Enter');
+    expect(writes).toBe(1);
+    release();
+    await expect(form(page)).toBeHidden();
+    await expect(
+      details(page).getByRole('heading', { name: 'Pending arrival', exact: true }),
+    ).toBeVisible();
+    expect(writes).toBe(1);
+    expect(state.creates).toBe(1);
+  } finally {
+    release();
   }
 });

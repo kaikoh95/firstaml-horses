@@ -22,6 +22,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
   const heading = useRef<HTMLHeadingElement>(null),
     focusDetails = useRef(false);
   const horses = directory.data?.horses || [];
+  const canOpenForm = Boolean(directory.data) && !directory.loading && !saving;
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
       if (dirty || saving) {
@@ -43,6 +44,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
     return !saving && (!dirty || confirm('Discard the unsaved changes to this animal?'));
   }
   function begin(next: Mode, id: string | null = selectedId) {
+    if (next.kind !== 'view' && !canOpenForm) return;
     if (!mayLeave()) return;
     setMode(next);
     setSelectedId(id);
@@ -72,7 +74,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
     );
   }
   async function save(draft: Draft) {
-    if (saving || mode.kind === 'view') return;
+    if (saving || mode.kind === 'view' || directory.loading || !directory.data) return;
     const creating = mode.kind === 'create',
       existing = mode.kind === 'edit' ? mode.horse : undefined;
     setSaving(true);
@@ -107,6 +109,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
   }
   return {
     api,
+    canOpenForm,
     directory,
     details,
     selectedId,

@@ -37,7 +37,7 @@ export default function App() {
           <button
             className="primary add-button"
             onClick={register.add}
-            disabled={saving}
+            disabled={!register.canOpenForm}
             aria-haspopup="dialog"
           >
             <span aria-hidden="true">＋</span> Add animal
@@ -66,6 +66,7 @@ export default function App() {
             details={register.details}
             headingRef={register.heading}
             onEdit={register.edit}
+            canEdit={register.canOpenForm}
           />
         </div>
         <footer className="page-footer">

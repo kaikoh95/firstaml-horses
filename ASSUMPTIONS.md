@@ -25,7 +25,7 @@ This is an AI-assisted assessment for Kai to review. [DECISIONS.md](DECISIONS.md
 - Use the supplied backend. Adding a database, authentication, deletion, search and remote deployment is outside this frontend activity.
 - Do not automatically retry writes. A lost response may follow a successful create. Keep the draft, explain uncertainty and let the user check the list. Once an ID is confirmed, retry only the subsequent read.
 - Show slow feedback after 2 seconds; stop waiting after 10 seconds. Reads can be retried explicitly. Retain last usable data on a failed refresh.
-- Keep writes pessimistic and prevent dismissal during a save. Confirm abandoning dirty drafts. Drafts do not survive browser reloads.
+- Keep writes pessimistic. Add/Edit require a usable, settled collection so a save cannot replace an as-yet-unknown list with a partial snapshot. Prevent dismissal during a save. Confirm abandoning dirty drafts. Drafts do not survive browser reloads.
 - Production needs durable backend storage, permissions/auditing, agreed measurement rules, server pagination and write-concurrency/idempotency support.
 - Browser automation is not a substitute for manual screen-reader testing or comprehensive device coverage.
 - The original timebox is 3–5 hours. Later requested refinements are identified in the decision log; no unmeasured claim is made about total elapsed implementation time.
