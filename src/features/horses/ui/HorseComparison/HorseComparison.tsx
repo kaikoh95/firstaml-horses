@@ -1,3 +1,7 @@
+import DataTable from '../../../../components/DataTable/DataTable.tsx';
+import { PanelHeader } from '../../../../components/Panel/Panel.tsx';
+import Heading from '../../../../components/Heading/Heading.tsx';
+import Button from '../../../../components/Button/Button.tsx';
 import ui from '../../../../styles/primitives.module.css';
 import styles from './HorseComparison.module.css';
 import type { HorseApi } from '../../api/horseApi.ts';
@@ -28,43 +32,42 @@ export default function HorseComparison({
       }
   return (
     <Dialog labelledBy="compare-title" className={styles.comparison} onDismiss={onClose}>
-      <div className={ui.panelHeading}>
+      <PanelHeader>
         <div>
           <span className={ui.eyebrow}>SIDE BY SIDE</span>
-          <h2 id="compare-title">Compare animals</h2>
+          <Heading id="compare-title">Compare animals</Heading>
         </div>
-        <button onClick={onClose} aria-label="Close comparison">
+        <Button onClick={onClose} aria-label="Close comparison">
           Close <span aria-hidden="true">×</span>
-        </button>
-      </div>
+        </Button>
+      </PanelHeader>
       <div className={styles.comparisonStatus}>
         <ReadStatus resource={left} label="first animal" />
         <ReadStatus resource={right} label="second animal" />
       </div>
-      <div className={ui.tableScroll}>
-        <table className={styles.comparisonTable}>
-          <caption className={ui.srOnly}>
-            Animal details side by side. Unknown fields are shown as a dash.
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Details</th>
-              <th scope="col">{nameFor(left.data || undefined)}</th>
-              <th scope="col">{nameFor(right.data || undefined)}</th>
+      <DataTable
+        className={styles.comparisonTable}
+        caption="Animal details side by side. Unknown fields are shown as a dash."
+      >
+        <thead>
+          <tr>
+            <th scope="col">Details</th>
+            <th scope="col">{nameFor(left.data || undefined)}</th>
+            <th scope="col">{nameFor(right.data || undefined)}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {[...rows].map(([label, values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((value, index) => (
+                <td key={index}>{display(value)}</td>
+              ))}
             </tr>
-          </thead>
-          <tbody>
-            {[...rows].map(([label, values]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {values.map((value, index) => (
-                  <td key={index}>{display(value)}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </DataTable>
     </Dialog>
   );
 }

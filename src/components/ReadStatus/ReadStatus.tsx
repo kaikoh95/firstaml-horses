@@ -1,5 +1,5 @@
-import clsx from 'clsx';
-import ui from '../../styles/primitives.module.css';
+import Notice from '../Notice/Notice.tsx';
+import Button from '../Button/Button.tsx';
 import styles from './ReadStatus.module.css';
 import type { Resource } from '../../hooks/useResource.ts';
 
@@ -23,13 +23,13 @@ export default function ReadStatus({
         </p>
       )}
       {resource.error && (
-        <div className={clsx(ui.notice, ui.error)} role="alert">
+        <Notice role="alert" tone="error">
           <p>{resource.error}</p>
           {Boolean(resource.data) && <p>Showing the last available information.</p>}
-          <button onClick={resource.reload} disabled={disabled}>
+          <Button onClick={resource.reload} disabled={disabled}>
             Retry {label}
-          </button>
-        </div>
+          </Button>
+        </Notice>
       )}
     </>
   );

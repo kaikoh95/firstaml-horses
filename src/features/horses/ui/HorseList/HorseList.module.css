@@ -18,9 +18,6 @@
   color: var(--muted);
 }
 .animalTable {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
   table-layout: fixed;
 }
 .animalTable thead {

@@ -1,22 +1,25 @@
 import clsx from 'clsx';
 import styles from './Dialog.module.css';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 
 export default function Dialog({
   labelledBy,
   className = '',
   onDismiss,
+  returnFocusRef,
   children,
 }: {
   labelledBy: string;
   className?: string;
   onDismiss: () => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
     const trigger = document.activeElement;
+    const returnTarget = returnFocusRef?.current ?? trigger;
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = 'hidden';
@@ -24,10 +27,10 @@ export default function Dialog({
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
-      if (trigger instanceof HTMLElement && trigger.isConnected)
-        trigger.focus({ preventScroll: true });
+      if (returnTarget instanceof HTMLElement && returnTarget.isConnected)
+        returnTarget.focus({ preventScroll: true });
     };
-  }, []);
+  }, [returnFocusRef]);
   return (
     <dialog
       ref={ref}

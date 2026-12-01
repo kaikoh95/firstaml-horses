@@ -36,7 +36,6 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
   useEffect(() => {
     if (focusDetails.current && mode.kind === 'view' && details.data?.id === selectedId) {
       heading.current?.focus({ preventScroll: true });
-      if (innerWidth < 880) heading.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
       focusDetails.current = false;
     }
   }, [selectedId, details.data?.id, mode.kind]);
@@ -101,6 +100,7 @@ export function useHorseRegister(api: HorseApi = defaultApi) {
       setDirty(false);
       setMessage(creating ? 'Animal added.' : 'Changes saved.');
       focusDetails.current = true;
+      return horse;
     } catch (error) {
       setSaveFailure(error instanceof Error ? error : new Error('Could not save this animal.'));
     } finally {

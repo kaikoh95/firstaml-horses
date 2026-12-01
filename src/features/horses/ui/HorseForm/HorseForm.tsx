@@ -1,4 +1,7 @@
-import clsx from 'clsx';
+import { PanelHeader } from '../../../../components/Panel/Panel.tsx';
+import Heading from '../../../../components/Heading/Heading.tsx';
+import Button from '../../../../components/Button/Button.tsx';
+import Notice from '../../../../components/Notice/Notice.tsx';
 import ui from '../../../../styles/primitives.module.css';
 import styles from './HorseForm.module.css';
 import { useRef, useState, type FormEvent } from 'react';
@@ -66,20 +69,20 @@ export default function HorseForm({
       : null;
   return (
     <form className={styles.horseForm} ref={form} onSubmit={submit} noValidate>
-      <div className={clsx(ui.panelHeading, styles.panelHeading)}>
+      <PanelHeader className={styles.panelHeading}>
         <div>
           <span className={ui.eyebrow}>{horse ? 'UPDATE RECORD' : 'NEW RECORD'}</span>
-          <h2 id="animal-form-title">{horse ? 'Edit animal' : 'Add animal'}</h2>
+          <Heading id="animal-form-title">{horse ? 'Edit animal' : 'Add animal'}</Heading>
         </div>
-        <button type="button" disabled={saving} onClick={onCancel} aria-label="Close form">
+        <Button type="button" disabled={saving} onClick={onCancel} aria-label="Close form">
           Close <span aria-hidden="true">×</span>
-        </button>
-      </div>
+        </Button>
+      </PanelHeader>
       <p className={styles.formIntro}>
         Only a name is required. Leave other fields blank when unknown.
       </p>
       {error && (
-        <div className={clsx(ui.notice, ui.error)} role="alert">
+        <Notice role="alert" tone="error">
           <strong>Could not confirm the save.</strong>
           <p>{error}</p>
           {uncertain && (
@@ -88,7 +91,7 @@ export default function HorseForm({
               again to avoid duplicates.
             </p>
           )}
-        </div>
+        </Notice>
       )}
       {fields.map(({ name: field, label }) => (
         <label className={styles.field} key={field}>
@@ -124,12 +127,12 @@ export default function HorseForm({
         less.
       </p>
       <div className={styles.formActions}>
-        <button type="submit" className={ui.primary} disabled={saving}>
+        <Button type="submit" disabled={saving} variant="primary">
           {saving ? 'Saving…' : horse ? 'Save changes' : 'Add animal'}
-        </button>
-        <button type="button" disabled={saving} onClick={onCancel}>
+        </Button>
+        <Button type="button" disabled={saving} onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );

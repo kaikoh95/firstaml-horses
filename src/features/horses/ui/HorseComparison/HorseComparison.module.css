@@ -5,10 +5,7 @@
   --read-status-padding: 10px 24px;
 }
 .comparisonTable {
-  width: 100%;
-  border-collapse: collapse;
   font-size: 12px;
-  text-align: left;
 }
 .comparisonTable th,
 .comparisonTable td {

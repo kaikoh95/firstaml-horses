@@ -8,12 +8,19 @@ const addButton = (page) =>
     .getByRole('button', { name: 'Add animal', exact: true })
     .and(page.locator('[aria-haspopup="dialog"]'));
 
+async function closeDetails(page) {
+  const close = page.getByRole('button', { name: 'Close animal details', exact: true });
+  if (await close.isVisible()) await close.click();
+}
+
 async function select(page, name) {
+  await closeDetails(page);
   await page.getByRole('button', { name, exact: true }).click();
   await expect(details(page).getByRole('heading', { name, exact: true })).toBeVisible();
 }
 
 async function openAdd(page, name) {
+  await closeDetails(page);
   await addButton(page).click();
   if (name) await form(page).getByRole('textbox', { name: /^Name/ }).fill(name);
 }
@@ -46,11 +53,14 @@ test(
     await page.keyboard.press('Escape');
     await expect(addButton(page)).toBeFocused();
     await select(page, 'Horse 1');
+    await check();
     await details(page).getByRole('button', { name: 'Edit animal', exact: true }).click();
     await check();
     await page.keyboard.press('Escape');
+    await closeDetails(page);
     await page.getByRole('checkbox', { name: 'Compare Horse 1', exact: true }).check();
     await page.getByRole('checkbox', { name: 'Compare Horse 2', exact: true }).check();
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Compare animals', exact: true }).click();
     await check();
   },
@@ -63,12 +73,14 @@ test(
     await expect(
       page.getByRole('table', { name: /Animal names and classification/ }).locator('tbody tr'),
     ).toHaveCount(10);
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Next page', exact: true }).click();
     await expect(
       page.getByRole('table', { name: /Animal names and classification/ }).locator('tbody tr'),
     ).toHaveCount(4);
     await expect(page.getByRole('button', { name: 'Horse 11', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Next page', exact: true })).toBeDisabled();
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Previous page', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Horse 1', exact: true })).toBeVisible();
   },
@@ -159,6 +171,7 @@ test(
   async ({ page }) => {
     await page.getByRole('checkbox', { name: 'Compare Horse 1', exact: true }).check();
     await expect(page.getByRole('button', { name: 'Compare animals', exact: true })).toBeDisabled();
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Next page', exact: true }).click();
     await page.getByRole('checkbox', { name: 'Compare Horse 11', exact: true }).check();
     await expect(
@@ -184,6 +197,7 @@ test(
   { tag: '@journey' },
   async ({ page, state }) => {
     await select(page, 'Horse 1');
+    await closeDetails(page);
     await addButton(page).scrollIntoViewIfNeeded();
     const bounds = () => page.getByTestId('register-workspace').boundingBox();
     const before = await bounds();
@@ -200,9 +214,10 @@ test(
     await expect(form(page)).toBeHidden();
     expect(await bounds()).toEqual(before);
     await expect(addButton(page)).toBeFocused();
-    await expect(
-      details(page).getByRole('heading', { name: 'Horse 1', exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Horse 1', exact: true })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
     expect(state.detailsStarted).toHaveLength(requestCount);
   },
 );
@@ -275,12 +290,14 @@ test(
     await select(page, 'Horse 2');
     await expect(details(page).getByText(/Some values were missing or unrecognised/)).toBeVisible();
     state.failList = true;
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Refresh animal list', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Showing the last available information.');
     await expect(
       page.getByRole('table', { name: /Animal names and classification/ }).locator('tbody tr'),
     ).toHaveCount(10);
     state.failList = false;
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Retry animal list', exact: true }).click();
     await expect(page.getByRole('alert')).toBeHidden();
   },
@@ -326,8 +343,10 @@ test(
     expect(state.creates).toBe(1);
     page.once('dialog', (dialog) => dialog.accept());
     await form(page).getByRole('button', { name: 'Cancel', exact: true }).click();
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Refresh animal list', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Your animals 15', exact: true })).toBeVisible();
+    await closeDetails(page);
     await page.getByRole('button', { name: 'Next page', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Possibly saved', exact: true })).toBeVisible();
     expect(state.creates).toBe(1);
@@ -339,6 +358,7 @@ test(
   { tag: '@journey' },
   async ({ page }) => {
     await select(page, 'Horse 1');
+    await closeDetails(page);
     await page.getByRole('checkbox', { name: 'Compare Horse 1', exact: true }).check();
     await page.getByRole('checkbox', { name: 'Compare Horse 2', exact: true }).check();
     for (const viewport of [
@@ -360,11 +380,13 @@ test(
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
       expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
       await form(page).getByRole('button', { name: 'Cancel', exact: true }).click();
+      await select(page, 'Horse 1');
       await details(page).getByRole('button', { name: 'Edit animal', exact: true }).click();
       expect(await form(page).evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth)).toBe(
         true,
       );
       await page.keyboard.press('Escape');
+      await closeDetails(page);
       await page.getByRole('button', { name: 'Compare animals', exact: true }).click();
       const comparison = page.getByRole('dialog', { name: 'Compare animals', exact: true });
       expect(await comparison.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth)).toBe(
@@ -407,6 +429,7 @@ test(
       await expect(
         page.getByRole('heading', { name: 'Your animals 15', exact: true }),
       ).toBeVisible();
+      await closeDetails(page);
       await page.getByRole('button', { name: 'Previous page', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Horse 1', exact: true })).toBeVisible();
       expect(state.horses).toHaveLength(15);
@@ -454,6 +477,73 @@ test(
       expect(state.creates).toBe(1);
     } finally {
       release();
+    }
+  },
+);
+
+test(
+  'Show saved details for the current viewport when resizing during a save',
+  { tag: '@journey' },
+  async ({ page }) => {
+    const startedOnMobile = page.viewportSize().width <= 880;
+    let release;
+    let writeStarted = false;
+    const ready = new Promise((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/api/horse', async (route) => {
+      if (route.request().method() === 'PUT') {
+        writeStarted = true;
+        await ready;
+      }
+      await route.continue();
+    });
+    try {
+      await openAdd(page, 'Resized arrival');
+      await submit(page);
+      await expect.poll(() => writeStarted).toBe(true);
+      await page.setViewportSize(
+        startedOnMobile ? { width: 1440, height: 1000 } : { width: 390, height: 844 },
+      );
+      release();
+      await expect(form(page)).toBeHidden();
+      await expect(
+        details(page).getByRole('heading', { name: 'Resized arrival', exact: true }),
+      ).toBeVisible();
+      if (startedOnMobile) {
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+      } else {
+        await expect(
+          page.getByRole('dialog', { name: 'Resized arrival', exact: true }),
+        ).toBeVisible();
+      }
+    } finally {
+      release();
+    }
+  },
+);
+
+test(
+  'Open animal details without losing list position and restore focus on close',
+  { tag: '@journey' },
+  async ({ page }) => {
+    const animal = page.getByRole('button', { name: 'Horse 8', exact: true });
+    await animal.scrollIntoViewIfNeeded();
+    const position = await page.evaluate(() => scrollY);
+    await animal.click();
+    await expect(
+      details(page).getByRole('heading', { name: 'Horse 8', exact: true }),
+    ).toBeVisible();
+    expect(await page.evaluate(() => scrollY)).toBe(position);
+    if (page.viewportSize().width <= 880) {
+      await expect(page.getByRole('dialog', { name: 'Horse 8', exact: true })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(animal).toBeFocused();
+      expect(await page.evaluate(() => scrollY)).toBe(position);
+    } else {
+      await expect(page.getByRole('dialog')).toHaveCount(0);
     }
   },
 );

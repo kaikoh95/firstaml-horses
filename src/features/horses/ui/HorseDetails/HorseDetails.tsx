@@ -1,15 +1,18 @@
-import clsx from 'clsx';
-import ui from '../../../../styles/primitives.module.css';
-import styles from './HorseDetails.module.css';
 import type { Ref } from 'react';
-import type { Resource } from '../../../../hooks/useResource.ts';
+import clsx from 'clsx';
+import Panel, { PanelHeader } from '../../../../components/Panel/Panel.tsx';
+import Heading from '../../../../components/Heading/Heading.tsx';
+import Button from '../../../../components/Button/Button.tsx';
+import Notice from '../../../../components/Notice/Notice.tsx';
 import ReadStatus from '../../../../components/ReadStatus/ReadStatus.tsx';
 import LoadingPlaceholder from '../../../../components/LoadingPlaceholder/LoadingPlaceholder.tsx';
 import BrandMark from '../../../../components/BrandMark/BrandMark.tsx';
-import { display } from '../horsePresentation.ts';
-import { type Horse } from '../../model/horse.ts';
-import { nameFor, rowsFor } from '../horsePresentation.ts';
+import type { Resource } from '../../../../hooks/useResource.ts';
+import type { Horse } from '../../model/horse.ts';
+import { display, nameFor, rowsFor } from '../horsePresentation.ts';
 import HorseClassification from '../HorseClassification/HorseClassification.tsx';
+import ui from '../../../../styles/primitives.module.css';
+import styles from './HorseDetails.module.css';
 
 type Props = {
   hasSelection: boolean;
@@ -17,6 +20,7 @@ type Props = {
   headingRef?: Ref<HTMLHeadingElement>;
   onEdit: (horse: Horse) => void;
   canEdit?: boolean;
+  onClose?: () => void;
 };
 
 export default function HorseDetails({
@@ -25,42 +29,57 @@ export default function HorseDetails({
   headingRef,
   onEdit,
   canEdit = true,
+  onClose,
 }: Props) {
+  const horse = details.data;
   return (
-    <section
-      className={clsx(ui.panel, styles.detailsPanel)}
+    <Panel
+      className={clsx(styles.detailsPanel, onClose && styles.dialogPanel)}
       aria-label="Animal details"
       aria-busy={details.loading}
     >
       {hasSelection ? (
         <>
-          <ReadStatus resource={details} label="animal details" />
-          {details.loading && !details.data && <LoadingPlaceholder variant="details" />}
-          {details.data && (
-            <>
-              <div className={clsx(ui.panelHeading, styles.detailHeading)}>
-                <div>
-                  <span className={clsx(ui.eyebrow, styles.eyebrow)}>ANIMAL DETAILS</span>
-                  <h2 ref={headingRef} tabIndex={-1}>
-                    {nameFor(details.data)}
-                  </h2>
-                  <HorseClassification weight={details.data.weight} />
-                </div>
-                <button
+          <PanelHeader className={styles.detailHeading}>
+            <div>
+              <span className={clsx(ui.eyebrow, styles.eyebrow)}>ANIMAL DETAILS</span>
+              <Heading
+                id={onClose ? 'animal-details-title' : undefined}
+                ref={headingRef}
+                tabIndex={-1}
+              >
+                {horse ? nameFor(horse) : 'Animal details'}
+              </Heading>
+              {horse && <HorseClassification weight={horse.weight} />}
+            </div>
+            <div className={styles.actions}>
+              {horse && (
+                <Button
                   disabled={!canEdit || details.loading || Boolean(details.error)}
-                  onClick={() => onEdit(details.data!)}
+                  onClick={() => onEdit(horse)}
                   aria-haspopup="dialog"
                 >
                   Edit animal
-                </button>
-              </div>
-              {details.data.incomplete && (
-                <p className={clsx(ui.notice, ui.warning)}>
+                </Button>
+              )}
+              {onClose && (
+                <Button onClick={onClose} aria-label="Close animal details">
+                  Close <span aria-hidden="true">×</span>
+                </Button>
+              )}
+            </div>
+          </PanelHeader>
+          <ReadStatus resource={details} label="animal details" />
+          {details.loading && !horse && <LoadingPlaceholder variant="details" />}
+          {horse && (
+            <>
+              {horse.incomplete && (
+                <Notice tone="warning">
                   Some values were missing or unrecognised. Unknown values are shown as a dash.
-                </p>
+                </Notice>
               )}
               <dl className={styles.detailGrid}>
-                {rowsFor(details.data)
+                {rowsFor(horse)
                   .filter(([label]) => label !== 'Name')
                   .map(([label, value]) => (
                     <div key={label} className={label === 'ID' ? styles.wide : ''}>
@@ -81,10 +100,10 @@ export default function HorseDetails({
             <BrandMark />
           </span>
           <span className={clsx(ui.eyebrow, styles.eyebrow)}>THE DETAILS MATTER</span>
-          <h2>Choose an animal.</h2>
+          <Heading>Choose an animal.</Heading>
           <p>Select a name in your register to see the full record, or add someone new.</p>
         </div>
       )}
-    </section>
+    </Panel>
   );
 }

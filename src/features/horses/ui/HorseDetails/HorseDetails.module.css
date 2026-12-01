@@ -115,3 +115,17 @@
     padding-bottom: 20px;
   }
 }
+
+.dialogPanel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  overflow: visible;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,4 +1,6 @@
-import ui from '../../styles/primitives.module.css';
+import Button from '../Button/Button.tsx';
+import { PanelHeader } from '../Panel/Panel.tsx';
+import Heading from '../Heading/Heading.tsx';
 import styles from './Dialog.stories.module.css';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -9,18 +11,18 @@ function Example() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setOpen(true)}>Open example</button>
+      <Button onClick={() => setOpen(true)}>Open example</Button>
       {open && (
         <Dialog labelledBy="example-title" onDismiss={() => setOpen(false)}>
-          <div className={ui.panelHeading}>
-            <h2 id="example-title">Example form</h2>
-          </div>
+          <PanelHeader>
+            <Heading id="example-title">Example form</Heading>
+          </PanelHeader>
           <label className={styles.field}>
             Name
             <input />
           </label>
           <div className={styles.formActions}>
-            <button onClick={() => setOpen(false)}>Cancel</button>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
           </div>
         </Dialog>
       )}

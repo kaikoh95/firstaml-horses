@@ -1,3 +1,6 @@
+import Heading from '../components/Heading/Heading.tsx';
+import Button from '../components/Button/Button.tsx';
+import Notice from '../components/Notice/Notice.tsx';
 import clsx from 'clsx';
 import ui from '../styles/primitives.module.css';
 import styles from './App.module.css';
@@ -8,11 +11,39 @@ import HorseDetails from '../features/horses/ui/HorseDetails/HorseDetails.tsx';
 import HorseForm from '../features/horses/ui/HorseForm/HorseForm.tsx';
 import HorseComparison from '../features/horses/ui/HorseComparison/HorseComparison.tsx';
 import { useHorseRegister } from '../features/horses/hooks/useHorseRegister.ts';
+import { useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery.ts';
+import type { Draft } from '../features/horses/model/horseForm.ts';
+
+const MOBILE_QUERY = '(max-width: 880px)';
 
 export default function App() {
   const register = useHorseRegister();
+  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const selectedButton = useRef<HTMLButtonElement>(null);
   const { mode, saving, saveError, uncertain, message, compared, compareOpen, closeForm, save } =
     register;
+
+  useEffect(() => {
+    if (!isMobile) setDetailsOpen(false);
+  }, [isMobile]);
+
+  async function saveForm(draft: Draft) {
+    const horse = await save(draft);
+    if (horse) setDetailsOpen(window.matchMedia(MOBILE_QUERY).matches);
+  }
+
+  const animalDetails = (
+    <HorseDetails
+      hasSelection={register.selectedId !== null}
+      details={register.details}
+      headingRef={register.heading}
+      onEdit={register.edit}
+      canEdit={register.canOpenForm}
+      onClose={isMobile ? () => setDetailsOpen(false) : undefined}
+    />
+  );
   return (
     <>
       <a className={styles.skipLink} href="#main">
@@ -34,22 +65,23 @@ export default function App() {
         <div className={styles.pageHeading}>
           <div>
             <span className={clsx(ui.eyebrow, styles.eyebrow)}>THE REGISTER</span>
-            <h1>Horse register</h1>
+            <Heading as="h1">Horse register</Heading>
             <p>View, update and compare your animals.</p>
           </div>
-          <button
-            className={clsx(ui.primary, styles.addButton)}
+          <Button
+            className={styles.addButton}
             onClick={register.add}
             disabled={!register.canOpenForm}
             aria-haspopup="dialog"
+            variant="primary"
           >
             <span aria-hidden="true">＋</span> Add animal
-          </button>
+          </Button>
         </div>
         {message && (
-          <p className={clsx(ui.notice, ui.success)} role="status">
+          <Notice role="status" tone="success">
             {message}
-          </p>
+          </Notice>
         )}
         <div className={styles.workspace} data-testid="register-workspace">
           <HorseList
@@ -58,19 +90,17 @@ export default function App() {
             selectedId={register.selectedId}
             compared={register.compared}
             saving={register.saving}
-            onSelect={register.choose}
+            onSelect={(id) => {
+              register.choose(id);
+              setDetailsOpen(isMobile);
+            }}
+            selectedButtonRef={selectedButton}
             onPageChange={register.changePage}
             onToggleComparison={register.toggle}
             onCompare={register.openComparison}
             onClearComparison={register.clearComparison}
           />
-          <HorseDetails
-            hasSelection={register.selectedId !== null}
-            details={register.details}
-            headingRef={register.heading}
-            onEdit={register.edit}
-            canEdit={register.canOpenForm}
-          />
+          {!isMobile && animalDetails}
         </div>
         <footer className={styles.pageFooter}>
           <span>One record. A clearer picture.</span>
@@ -88,11 +118,20 @@ export default function App() {
             error={saveError}
             uncertain={uncertain}
             onSave={(draft) => {
-              void save(draft);
+              void saveForm(draft);
             }}
             onCancel={closeForm}
             onDirty={register.markDirty}
           />
+        </Dialog>
+      )}
+      {isMobile && detailsOpen && mode.kind === 'view' && !compareOpen && (
+        <Dialog
+          labelledBy="animal-details-title"
+          onDismiss={() => setDetailsOpen(false)}
+          returnFocusRef={selectedButton}
+        >
+          {animalDetails}
         </Dialog>
       )}
       {compareOpen && compared.length === 2 && (

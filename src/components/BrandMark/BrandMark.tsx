@@ -1,6 +1,13 @@
 export default function BrandMark() {
   return (
-    <svg width="26" height="28" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+    <svg
+      className={styles.mark}
+      width="26"
+      height="28"
+      viewBox="0 0 32 34"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="m10 31 2-11-6-3 4-9 5-2 1-5 6 6 4 6-4 5-5-1-2 14"
         stroke="currentColor"
@@ -12,3 +19,4 @@ export default function BrandMark() {
     </svg>
   );
 }
+import styles from './BrandMark.module.css';
