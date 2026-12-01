@@ -2,17 +2,14 @@
 
 A React + TypeScript implementation of First AML's frontend activity: list, inspect, classify, edit, add and compare animal records.
 
-The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [DECISIONS.md](DECISIONS.md) and [AI_TRACE.md](AI_TRACE.md).
+The [original supplied activity brief](docs/FE_Technical_Activity_-_November_2026.pdf) is included for reference. It defines the six flows, API contract, 3–5 hour timebox and review criteria; later review refinements are recorded in [Decisions and trade-offs](docs/ASSUMPTIONS.md#decisions-and-trade-offs) and [AI_TRACE.md](docs/AI_TRACE.md).
 
-| Review document                  | Contents                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| [ASSUMPTIONS.md](ASSUMPTIONS.md) | API constraints, ambiguous requirements, scope and unresolved questions. |
-| [DECISIONS.md](DECISIONS.md)     | Architecture, UX and test choices, with rationale and trade-offs.        |
-| [AI_TRACE.md](AI_TRACE.md)       | Kai's prompts/steering, AI actions, actual corrections and verification. |
+| Review document                       | Contents                                                                          |
+| ------------------------------------- | --------------------------------------------------------------------------------- |
+| [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) | Constraints, architecture/UX decisions, trade-offs, deferred work and deployment. |
+| [AI_TRACE.md](docs/AI_TRACE.md)       | Acted-on prompts, implementation corrections and verification.                    |
 
 Agent instructions live in [AGENTS.md](AGENTS.md); they keep future changes aligned with the brief and these records.
-
-**Review status:** this is an AI-assisted draft prepared for Kai to review. The brief asks the candidate to direct and critique AI, so it should not be submitted without that review. See [ASSUMPTIONS.md](ASSUMPTIONS.md) for decisions, limitations and actual corrections.
 
 ## Run
 
@@ -58,23 +55,26 @@ The API is unauthenticated. Keep it loopback-bound for this exercise. The fronte
 
 ```text
 src/
-  app/App.tsx                   Page composition and component wiring
-  components/                   Shared Dialog, ReadStatus and BrandMark
-  hooks/useResource.ts          Read lifecycle, cancellation and stale-response guard
+  app/                          Page composition and app layout styles
+  components/<Component>/       Shared semantic controls, CSS Modules and stories
+  hooks/                        Generic read lifecycle and media-query subscriptions
+  lib/json.ts                   Narrow JSON-record validation
   features/horses/
-    components/                 List, Details, Form, Comparison, Classification
-    useHorseRegister.ts         Feature state, transitions and confirmed writes
-    api.ts                      HTTP contract and response validation
-    domain.ts                   Types, classification, validation and payload mapping
-    presentation.ts             Shared detail rows and name formatting
-    *.test.ts                   Colocated unit and HTTP tests
-  main.tsx                      React entry point
-  styles.css                    Responsive styling and shared visual tokens
+    api/                        HTTP client, response/payload mapping and tests
+    model/                      Animal rules, form validation and tests
+    hooks/                      Register state and confirmed writes
+    ui/<Component>/             Feature components, CSS Modules and stories
+    ui/horsePresentation.ts     Detail-row formatting
+    testing/                    Shared Storybook fixtures
+  styles/                       Global resets/tokens and shared visual primitives
+scripts/test-unit.mjs            Discovers colocated unit tests
+tests/e2e/                     Browser user journeys and isolated fixtures
+.agents/skills/                 Repo-local recording workflow
 ```
 
-Components receive data and callbacks; the feature hook coordinates them. Input drafts stay in `HorseForm`, so keystrokes do not update the whole register. Selection, page, form mode and comparison choices live in `useHorseRegister`; fetched data lives in `useResource`. No Context or global state library is needed for one register. The API is injectable into the feature hook for focused tests without adding a provider/factory layer.
+Components receive data and callbacks; the feature hook coordinates them. Input drafts stay in `HorseForm`, so keystrokes do not update the whole register. Selection, page, form mode and comparison choices live in `useHorseRegister`; fetched data lives in `useResource`. No Context or global state library is needed for one register. Desktop shows details beside the list; mobile opens them in a dialog and restores list focus/position on close. The API is injectable into the feature hook for focused tests without adding a provider/factory layer.
 
-Shared components are extracted for actual repeated behaviour: modal focus/scroll management, read status and classification. Page-specific headings and footer stay in `App`; introducing generic table/form builders or a design-system package would add indirection without a second use case. A future animal feature can sit alongside `features/horses` without mixing its business rules into shared components.
+Shared components centralise repeated controls, table semantics, status feedback and modal focus/scroll management. Page-specific headings and footer stay in `App`; introducing generic table/form builders or a design-system package would add indirection without a second use case. A future animal feature can sit alongside `features/horses` without mixing its business rules into shared components.
 
 Writes remain explicit and pessimistic. The API returns the whole collection, so pagination bounds rendered rows rather than pretending to bound network payloads. The view model is flat, but original nested data is retained for update payloads.
 
@@ -112,7 +112,7 @@ The real API check starts **its own disposable container**, writes only to that 
 | E2E               | Verify the assembled app against user stories: navigation, real event/focus behaviour, request ordering, save recovery and mobile layouts.               |
 | Live API contract | Confirm assumptions about the supplied Docker image rather than relying only on our stub.                                                                |
 
-The first six cases in [horses.spec.mjs](tests/e2e/horses.spec.mjs) match the PDF directly, on desktop and phone:
+The task-labelled cases in [horses.spec.mjs](tests/e2e/horses.spec.mjs) cover the original PDF on desktop and phone; coverage can grow with the app:
 
 | Task | User outcome                                                      |
 | ---- | ----------------------------------------------------------------- |
@@ -123,19 +123,31 @@ The first six cases in [horses.spec.mjs](tests/e2e/horses.spec.mjs) match the PD
 | 5    | Add a name-only record, find it in the list and select it.        |
 | 6    | Select exactly two animals across pages and compare side by side. |
 
-Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, failed saves, slow/reordered reads, malformed data, retained data after a failed refresh, confirmed-create/failed-read recovery, lost create responses, narrow/landscape screens, initial-list loading before writes and pending-save dismissal/duplicate submission. Boundary permutations stay in unit tests rather than multiply expensive E2E cases.
+Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, failed saves, slow/reordered reads, malformed data, retained data after a failed refresh, confirmed-create/failed-read recovery, lost create responses, narrow/landscape screens, initial-list loading before writes, pending-save dismissal/duplicate submission mobile details without losing list position and resizing during a pending save. Automated accessibility checks also scan the register and dialogs. Boundary permutations stay in unit tests rather than multiply expensive E2E cases.
 
 ## Review criteria
 
-| Brief criterion                    | Evidence                                                                                                                                                                                                   |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gaps, scope and pushback           | ASSUMPTIONS distinguishes unknown weight from zero, unspecified units/uniqueness, client pagination from network pagination, and missing backend durability/idempotency. DECISIONS explains omitted scope. |
-| Architecture and trade-offs        | Feature/state boundaries above; DECISIONS records alternatives and accepted costs.                                                                                                                         |
-| AI direction and corrections       | AI_TRACE records Kai's prompts, review feedback, actual fixes and verification; it does not fabricate independent candidate review.                                                                        |
-| Reliability and deliberate testing | Three layers above plus a disposable live-API contract check.                                                                                                                                              |
-| UX, styling and extraction         | Native modal forms preserve list context; responsive CSS, visible focus and loading/error states. Shared behaviour is extracted; one-off page framing stays inline.                                        |
-| Code progression                   | Focused commits retain the draft, review fixes, dialog refinement, source brief, feature extraction and test layers.                                                                                       |
+| Brief criterion                    | Evidence                                                                                                                                                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Gaps, scope and pushback           | ASSUMPTIONS distinguishes unknown weight from zero, unspecified units/uniqueness, client pagination from network pagination, and missing backend durability/idempotency. The same document explains omitted scope. |
+| Architecture and trade-offs        | Feature/state boundaries above; ASSUMPTIONS records alternatives and accepted costs.                                                                                                                               |
+| AI direction and corrections       | AI_TRACE records Kai's prompts, review feedback, actual fixes and verification; it does not fabricate independent candidate review.                                                                                |
+| Reliability and deliberate testing | Three layers above plus a disposable live-API contract check.                                                                                                                                                      |
+| UX, styling and extraction         | Native modal forms preserve list context; responsive CSS, visible focus and loading/error states. Shared behaviour is extracted; one-off page framing stays inline.                                                |
+| Code progression                   | Focused commits retain the draft, review fixes, dialog refinement, source brief, feature extraction and test layers.                                                                                               |
 
-## Before submission
+## Recording user journeys
 
-Review the design and assumptions, run the checks independently, and record any subsequent corrections honestly. This directory is self-contained; share **only this application** in a clean Git repository. It does not need any parent repository files. No submission has been sent.
+Use [$record-user-journeys](.agents/skills/record-user-journeys/SKILL.md) for Playwright CLI walkthrough videos of current `@journey` E2E flows on desktop and mobile. It reuses the local Playwright development dependency and installs a local CLI only if unavailable. Unit/functional/component checks are excluded.
+
+The skill clears only `recordings/user-journeys/` at the start of each batch, creates timestamp-suffixed filenames and writes an observed-outcomes `summary.md` in that same folder. All generated recording material stays local and Git-ignored. Preparation can be run with:
+
+```sh
+node .agents/skills/record-user-journeys/scripts/prepare.mjs
+```
+
+Preparation discovers journeys and creates a manifest; it does not itself record videos or declare them passed. The skill defines the CLI capture and reporting steps.
+
+## Repository scope
+
+This application is self-contained and requires no parent repository files. The supplied activity brief, assumptions and AI workflow record are included; generated outputs stay local.

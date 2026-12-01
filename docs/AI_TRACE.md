@@ -1,6 +1,6 @@
 # AI prompting and review trace
 
-Record of supplied instructions, AI actions and review corrections for this assessment. Prompt excerpts retain the relevant wording; unrelated chat is omitted. This is an AI-assisted implementation for Kai to review, not a claim that Kai independently wrote or reviewed every line. [DECISIONS.md](DECISIONS.md) explains design judgement; [ASSUMPTIONS.md](ASSUMPTIONS.md) records constraints.
+Record of supplied instructions, AI actions and review corrections for this assessment. Prompt excerpts retain the relevant wording; unrelated chat is omitted. This is an AI-assisted implementation for Kai to review, not a claim that Kai independently wrote or reviewed every line. [ASSUMPTIONS.md](ASSUMPTIONS.md) records the current constraints, choices and trade-offs.
 
 **Active review started:** 2 December 2026. **Verified:** 2 December 2026.
 
@@ -91,7 +91,7 @@ The following were identified during implementation/review; they are not attribu
 
 **Kai:** “add a tracing for ai work prompting etc… split ai tracing out from decisions… via readme to tell about the decisions, assumptions and the ai tracing”.
 
-**Action:** Create this file for prompts/actions/corrections. Keep design rationale in DECISIONS and unknowns/constraints in ASSUMPTIONS; link all three from README.
+**Action:** Create this file for prompts/actions/corrections. At this stage, keep decisions and assumptions separate and link all three from README. They are later consolidated as requested in A24.
 
 ### A14 — Independent reviews and agent guidance
 
@@ -135,21 +135,75 @@ The following were identified during implementation/review; they are not attribu
 
 **Verification:** ESLint (zero warnings), formatting, 13 unit tests, 20 Storybook tests and 32 E2E checks passed after the lint fixes. `npm audit` reports zero vulnerabilities.
 
+### A20 — Reusable browser recording skill
+
+**Kai:** Add a Playwright CLI skill for desktop/mobile user-journey videos; clear old local recordings per batch, suffix filenames with timestamps and write a Git-ignored outcome summary.
+
+**Action:** Add `.agents/skills/record-user-journeys/` with a preparation helper. Reuse the installed CLI-capable Playwright dev dependency, with local CLI installation instructions if absent. Discover `@journey` cases dynamically, exclude automated-only checks, clear only the owned recording directory and generate device configs/manifest/summary. Validate cleanup and record the pagination journey on both devices using controlled browser routes; verify valid WebM output and dimensions. These are skill smoke captures, not recordings of every journey.
+
+### A21 — Initial commit title
+
+**Kai:** Rename the initial setup commit to describe the app rather than the preceding AI setup workflow.
+
+**Action:** Use “Set up initial horse register app” for the standalone repository's first commit, retaining granular progression and the implementation trace.
+
+### A22 — Future-facing agent guidance
+
+**Kai:** Replace fixed check commands/case counts in agent guidance with updating/testing changes as work proceeds, preferring granular checks, component interactions and then integration journeys.
+
+**Action:** Generalise AGENTS.md and keep concrete commands in README/package scripts. Discover colocated unit tests and tagged browser journeys rather than encode a permanent case count.
+
+### A23 — Feature boundaries, CSS Modules and implementation review
+
+**Kai:** “go ahead all” for the discussed component/style restructuring, and review convoluted hooks/implementation for clarity.
+
+**Action:** Separate API client/mappers, model/form rules, state hooks and UI presentation. Colocate components, CSS Modules, stories and tests. Give runtime readers descriptive names. Use a separate read-only code review to simplify duplicate request tracking and save-error state without losing request/draft recovery. Add a regression for a malformed successful PUT response: the client must retain uncertain-write guidance. Re-review found no actionable regression in those changes.
+
+### A24 — Documentation consolidation and deferred features
+
+**Kai:** Move the documentation into `docs/`, consolidate decisions into assumptions, add accessibility and document deferred translations/offline support.
+
+**Action:** Keep one `docs/ASSUMPTIONS.md` for constraints/choices/trade-offs and a separate AI trace. Add keyboard/focus journeys and automated WCAG scans. Explicitly defer translations, offline persistence/queued writes and manual screen-reader/real-device verification.
+
+### A25 — Common formatting rules
+
+**Kai:** Use common linting/Prettier options, including semicolons and clear separation between functions.
+
+**Action:** Keep recommended JS/TypeScript/Hook checks, make common Prettier settings explicit and add narrow statement-spacing rules. Apply lint fixes and formatting; keep both CI gates.
+
+### A26 — Scale trade-offs
+
+**Kai:** Document pagination/backend choices if the backend can be influenced, and consider caching where applicable.
+
+**Action:** Keep the supplied API contract unchanged. Document offset versus opaque cursor trade-offs and the conditions for SWR/TanStack Query. Defer virtualization because the page already renders at most ten records; server pagination is the larger current scaling gap. No query-cache library or unrequested backend was added.
+
+### A27 — Mobile details, shared controls and branding
+
+**Kai:** Implement the recommended mobile details dialog and branding, and consolidate repeated shared controls with accessibility and local styles.
+
+**Action:** Keep the desktop details panel; open details in-place on mobile, remove automatic page scrolling and return focus to the selected row on close. Centralise native Button, Heading, Panel, Notice and DataTable semantics/styles. Add shared-component stories and a list-position/focus regression. Add the existing brand mark as favicon/touch icon, descriptive page metadata and a PNG social preview. Document production-origin metadata configuration instead of inventing a hostname.
+
+### A28 — Final simplification and regression review
+
+**Kai:** Check for any further worthwhile optimisation or refactoring.
+
+**Action:** Review remaining state and shared controls. The independent code review reproduced a viewport change during a pending save using the submission viewport instead of the current viewport. Read the current media match when the save completes and add a regression for both resize directions. Avoid further state abstractions or speculative rendering optimisations. Inspect current desktop, mobile list and mobile details screens.
+
 ## Verification and delivery
 
 Verified locally on 2 December 2026:
 
-| Check                         | Result                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `npm run lint`                | Type-aware linting passed with zero warnings after applying fixes.                                                       |
-| `npm test`                    | 13 domain/HTTP tests passed.                                                                                             |
-| `npm run test:stories`        | 20 component/state/interaction tests passed in Chromium, after the final focus-wait correction.                          |
-| `npm run test:e2e`            | Production type-check/build and 32 E2E checks passed: 16 journeys on desktop and phone, including the review regression. |
-| `npm run test:api`            | Supplied Docker API contract passed in an owned disposable container, which was removed.                                 |
-| `npm run build-storybook`     | Component workshop built successfully.                                                                                   |
-| `npm run format:check`        | Passed; rechecked after final documentation edits.                                                                       |
-| `npm audit`                   | Zero reported vulnerabilities, including development dependencies.                                                       |
-| Separate AI code review       | One reproduced list/write race fixed and re-reviewed; no remaining actionable finding in the focused re-review.          |
-| Separate AI repository review | No publication blocker; verification log and dependency-override rationale completed.                                    |
+| Check                         | Result                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint`                | Type-aware linting passed with zero warnings after applying fixes.                                                             |
+| `npm test`                    | 14 domain/HTTP tests passed, including malformed successful-update recovery.                                                   |
+| `npm run test:stories`        | 27 component/state/interaction checks passed in Chromium.                                                                      |
+| `npm run test:e2e`            | Production type-check/build and 38 browser checks passed: current user journeys plus accessibility scans on desktop and phone. |
+| `npm run test:api`            | Supplied Docker API contract passed in an owned disposable container, which was removed.                                       |
+| `npm run build-storybook`     | Component workshop built successfully.                                                                                         |
+| `npm run format:check`        | Passed; rechecked after final documentation edits.                                                                             |
+| `npm audit`                   | Zero reported vulnerabilities, including development dependencies.                                                             |
+| Separate AI code review       | Reproduced list/write and resize-during-save races corrected; regression checks passed.                                        |
+| Separate AI repository review | No publication blocker; verification log and dependency-override rationale completed.                                          |
 
 Private assessment repository: [kaikoh95/firstaml-horses](https://github.com/kaikoh95/firstaml-horses). Export only this directory with its relevant commit history. The original PDF is included; CVs and unrelated Prep Station notes are excluded. Repository publication is not recruiter submission. Manual screen-reader testing and candidate review of the implementation remain separate responsibilities.
