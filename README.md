@@ -123,7 +123,7 @@ The task-labelled cases in [horses.spec.mjs](tests/e2e/horses.spec.mjs) cover th
 | 5    | Add a name-only record, find it in the list and select it.        |
 | 6    | Select exactly two animals across pages and compare side by side. |
 
-Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, failed saves, slow/reordered reads, malformed data, retained data after a failed refresh, confirmed-create/failed-read recovery, lost create responses, narrow/landscape screens, initial-list loading before writes, pending-save dismissal/duplicate submission mobile details without losing list position and resizing during a pending save. Automated accessibility checks also scan the register and dialogs. Boundary permutations stay in unit tests rather than multiply expensive E2E cases.
+Additional journeys cover stable Add/Cancel layout, dirty-draft dismissal, failed saves, slow/reordered reads, malformed data, retained data after a failed refresh, confirmed-create/failed-read recovery, lost create responses, narrow/landscape screens, initial-list loading before writes, pending-save dismissal/duplicate submission, mobile details without losing list position and resizing during a pending save. Automated accessibility checks also scan the register and dialogs. Boundary permutations stay in unit tests rather than multiply expensive E2E cases.
 
 ## Review criteria
 

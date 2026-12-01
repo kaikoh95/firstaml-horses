@@ -189,6 +189,12 @@ The following were identified during implementation/review; they are not attribu
 
 **Action:** Review remaining state and shared controls. The independent code review reproduced a viewport change during a pending save using the submission viewport instead of the current viewport. Read the current media match when the save completes and add a regression for both resize directions. Avoid further state abstractions or speculative rendering optimisations. Inspect current desktop, mobile list and mobile details screens.
 
+### A29 — Final task checks and public submission access
+
+**Kai:** Proceed with the final checks and make the assessment repository public.
+
+**Action:** Re-run all six task-labelled production browser journeys on desktop and phone: 12 checks passed with isolated fixtures. Verify the setup instructions and current successful GitHub checks. Change only `kaikoh95/firstaml-horses` to public and confirm its page returns HTTP 200 without authentication. No reviewer invitations or recruiter messages are sent.
+
 ## Verification and delivery
 
 Verified locally on 2 December 2026:
@@ -206,4 +212,4 @@ Verified locally on 2 December 2026:
 | Separate AI code review       | Reproduced list/write and resize-during-save races corrected; regression checks passed.                                        |
 | Separate AI repository review | No publication blocker; verification log and dependency-override rationale completed.                                          |
 
-Private assessment repository: [kaikoh95/firstaml-horses](https://github.com/kaikoh95/firstaml-horses). Export only this directory with its relevant commit history. The original PDF is included; CVs and unrelated Prep Station notes are excluded. Repository publication is not recruiter submission. Manual screen-reader testing and candidate review of the implementation remain separate responsibilities.
+Public assessment repository: [kaikoh95/firstaml-horses](https://github.com/kaikoh95/firstaml-horses). Export only this directory with its relevant commit history. The original PDF is included; CVs and unrelated Prep Station notes are excluded. Repository publication is not recruiter submission. Manual screen-reader testing and candidate review of the implementation remain separate responsibilities.
