@@ -127,12 +127,21 @@ The following were identified during implementation/review; they are not attribu
 
 **Action:** Date active review and verification to 2 December 2026, retain the existing-scaffold context and remove that sentence. Re-date the standalone submission's imported commits to this session, preserving their sequence and changes. Use a lease-protected force push for First AML only; keep Prep Station's existing history.
 
+### A19 — Linting and deployment assumptions
+
+**Kai:** “add linting and apply linting… ensure github actions reflect that check too” and briefly explain deployment from the local Docker setup, a hosted backend and authentication in assumptions.
+
+**Action:** Add type-aware ESLint, React Hooks/Fast Refresh checks, `lint`/`lint:fix` commands and a zero-warning CI gate. Resolve findings with explicit promise handling, a typed Vite environment variable, precise display-value narrowing and an automatic E2E reset fixture. Document HTTPS static hosting, production API routing, durable storage, identity/session handling, server-side authorization and server-only secrets. Keep discussion-only architecture/helper questions out of the implementation trace; no folder or CSS refactor is included.
+
+**Verification:** ESLint (zero warnings), formatting, 13 unit tests, 20 Storybook tests and 32 E2E checks passed after the lint fixes. `npm audit` reports zero vulnerabilities.
+
 ## Verification and delivery
 
 Verified locally on 2 December 2026:
 
 | Check                         | Result                                                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint`                | Type-aware linting passed with zero warnings after applying fixes.                                                       |
 | `npm test`                    | 13 domain/HTTP tests passed.                                                                                             |
 | `npm run test:stories`        | 20 component/state/interaction tests passed in Chromium, after the final focus-wait correction.                          |
 | `npm run test:e2e`            | Production type-check/build and 32 E2E checks passed: 16 journeys on desktop and phone, including the review regression. |

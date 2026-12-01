@@ -29,3 +29,15 @@ This is an AI-assisted assessment for Kai to review. [DECISIONS.md](DECISIONS.md
 - Production needs durable backend storage, permissions/auditing, agreed measurement rules, server pagination and write-concurrency/idempotency support.
 - Browser automation is not a substitute for manual screen-reader testing or comprehensive device coverage.
 - The original timebox is 3–5 hours. Later requested refinements are identified in the decision log; no unmeasured claim is made about total elapsed implementation time.
+
+## Deployment if required
+
+The current exercise runs locally against the supplied Docker API. A hosted browser's `localhost` points to the visitor's device; uploading `dist/` alone would not make that API available.
+
+- **Frontend:** build with `npm run build` and serve `dist/` from an HTTPS static host/CDN. The Vite development/preview proxy is not production infrastructure. Route same-origin `/api` requests through an ingress or backend-for-frontend to the hosted API. A separate API origin would need an explicit base URL, CORS and credential configuration.
+- **Backend:** deploy a maintained API with durable database storage, migrations and backups, preserving or deliberately versioning the current contract. Do not publicly expose the supplied unauthenticated, in-memory test container as the production backend.
+- **Authentication:** integrate an existing identity provider using OIDC, with server-managed sessions. Prefer `HttpOnly`, `Secure` cookies with an appropriate `SameSite` policy for a same-origin web app; add CSRF protection for state-changing requests and handle expired sessions in the UI. These flows are not implemented in this exercise.
+- **Authorization:** the backend must enforce user/tenant access to each record and operation, validate requests and audit changes. Hiding UI controls or configuring CORS does not enforce access permissions.
+- **Release/operations:** verify against staging, run CI checks before deployment, monitor API errors/latency and support rollback. Keep database credentials, client secrets and signing keys server-side; `VITE_*` values are exposed in the browser bundle.
+
+References: [Vite deployment](https://vite.dev/guide/static-deploy.html), [Vite environment variables](https://vite.dev/guide/env-and-mode), [OWASP sessions](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) and [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
